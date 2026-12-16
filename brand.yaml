@@ -1,0 +1,37 @@
+brand:
+  name: "Calm Hearth Studio"
+  tagline: "Minimalist Home Systems & Mindful Living"
+  website_url: "https://ahmadalfajrul-ui.github.io/calm-home-engine/"
+  handle: "@calmhearthstudio"
+  contact_email: "hello@calmhearthstudio.example"
+  ftc_disclosure: "As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links at no extra cost to you."
+
+voice:
+  default: "en-US-AvaNeural"
+  alternatives:
+    us_warm: "en-US-EmmaNeural"
+    uk_calm: "en-GB-SoniaNeural"
+  rate: "+0%"
+  sample_rate: 48000
+  loudnorm_target_i: -16
+
+palette:
+  warm_cream: "#FAF7F2"
+  soft_oat: "#EFE9DD"
+  sage_green: "#8C9F86"
+  deep_sage: "#4E614B"
+  charcoal: "#2C2E2A"
+  muted_taupe: "#6E6A63"
+  border_sand: "#DDD4C4"
+
+halal_standards:
+  music_allowed: false
+  sound_effects_musical: false
+  human_visibility: "female hands and fingers only, wrists and forearms fully covered in pastel long sleeves"
+  prohibited_categories:
+    - "alcohol and intoxicants"
+    - "gambling and betting"
+    - "interest-based finance / riba loans"
+    - "statues and figurines of living beings"
+    - "immodest apparel or dating"
+    - "musical instruments"

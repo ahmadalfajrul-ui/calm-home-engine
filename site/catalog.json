@@ -1,0 +1,59 @@
+{
+  "brand": {
+    "name": "Calm Hearth Studio",
+    "tagline": "Minimalist Home Systems & Mindful Living",
+    "bio": "Quiet, clutter-free routines, printable home systems, and thoughtfully curated household essentials for peaceful daily living.",
+    "ftc_disclosure": "Disclosure: As an Amazon Associate I earn from qualifying purchases. Some links below are affiliate links, which help support this studio at no additional cost to you.",
+    "socials": [
+      { "label": "YouTube Shorts", "url": "https://youtube.com/@calmhearthstudio" },
+      { "label": "Pinterest", "url": "https://pinterest.com/calmhearthstudio" }
+    ]
+  },
+  "lead_magnet": {
+    "badge": "Free Printable",
+    "title": "The 15-Minute Evening Home Reset",
+    "description": "A calm five-zone nightly checklist plus 30-day habit tracker (US Letter & A4) to wake up to a peaceful home every morning.",
+    "image": "assets/previews/lead_magnet_preview.png",
+    "cta_label": "Download Free PDF (US Letter)",
+    "download_url": "downloads/CalmHearth_15-Minute-Evening-Reset_US-Letter.pdf",
+    "secondary_label": "A4 Edition",
+    "secondary_url": "downloads/CalmHearth_15-Minute-Evening-Reset_A4.pdf"
+  },
+  "digital_products": [
+    {
+      "badge": "Flagship Bundle · Instant Download",
+      "title": "The Calm Minimalist Home System",
+      "price": "$19",
+      "description": "12 print-ready editorial pages (US Letter + A4): 30-Day Declutter Roadmap, 4-Box Method, Weekly Cleaning Rhythm, Pantry Inventory, Meal Planner, Capsule Wardrobe & Debt-Free Budget Tracker.",
+      "image": "assets/previews/calm_home_system_preview.png",
+      "cta_label": "Get Instant Access ($19)",
+      "checkout_url": "https://lemonsqueezy.com/"
+    }
+  ],
+  "affiliate_finds": [
+    {
+      "category": "Kitchen & Pantry",
+      "title": "Airtight Glass Pantry Jars with Bamboo Lids",
+      "note": "Clear visual calm for grains, pasta, and dry staples without plastic clutter.",
+      "url": "https://www.amazon.com/s?k=airtight+glass+pantry+jars+bamboo+lid&tag=YOURTAG-20"
+    },
+    {
+      "category": "Closet & Shelving",
+      "title": "Breathable Woven Linen Storage Bins",
+      "note": "Warm oat-toned organizers that hide visual noise inside open shelves and closets.",
+      "url": "https://www.amazon.com/s?k=minimalist+linen+storage+bins+cream&tag=YOURTAG-20"
+    },
+    {
+      "category": "Evening Reset",
+      "title": "Waffle-Weave Organic Cotton Kitchen Towels",
+      "note": "Quick-drying neutral sage and cream towels for a crisp nightly counter reset.",
+      "url": "https://www.amazon.com/s?k=sage+green+waffle+weave+kitchen+towels&tag=YOURTAG-20"
+    },
+    {
+      "category": "Under-Sink Calm",
+      "title": "Two-Tier Sliding Under-Sink Organizer",
+      "note": "Keep three core cleaners tidy, visible, and effortless to reach every evening.",
+      "url": "https://www.amazon.com/s?k=two+tier+under+sink+organizer+white&tag=YOURTAG-20"
+    }
+  ]
+}

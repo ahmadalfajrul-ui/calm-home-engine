@@ -1,0 +1,3 @@
+{
+  "install": "sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg poppler-utils fonts-dejavu-core fonts-liberation fonts-lato fonts-ebgaramond libpango-1.0-0 libpangoft2-1.0-0 libpangocairo-1.0-0 libcairo2 libgdk-pixbuf-2.0-0 libffi-dev shared-mime-info && pip install --quiet --upgrade edge-tts Pillow weasyprint pyyaml jinja2 pypdf"
+}

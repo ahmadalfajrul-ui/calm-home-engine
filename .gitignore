@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+output/
+*.mp4
+*.mp3
+*.wav
+!site/assets/previews/*.png
+!products/dist/*.pdf
+.env
+*.secret

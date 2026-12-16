@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calm Hearth Studio — Minimalist Home Systems &amp; Curated Finds</title>
+  <meta name="description" content="Free 15-Minute Evening Home Reset printable, The Calm Minimalist Home System (US Letter + A4), and curated minimalist household essentials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Lato:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="kicker" id="brand-tagline">Minimalist Home Systems &amp; Mindful Living</div>
+      <h1 class="hero-title" id="brand-name">Calm Hearth Studio</h1>
+      <p class="hero-bio" id="brand-bio">Quiet, clutter-free routines, printable home systems, and thoughtfully curated household essentials for peaceful daily living.</p>
+      <nav class="pill-nav" aria-label="Primary navigation">
+        <a class="pill-link" href="#free-checklist">Free Checklist</a>
+        <a class="pill-link" href="#digital-systems">Printable Systems</a>
+        <a class="pill-link" href="#curated-finds">Curated Home Finds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="free-checklist">
+      <div class="section-head">
+        <div class="kicker">Start Calm Tonight</div>
+        <h2>Free Printable Checklist</h2>
+      </div>
+      <div id="lead-magnet-mount"></div>
+    </section>
+
+    <section id="digital-systems">
+      <div class="section-head">
+        <div class="kicker">Instant Digital Downloads · US Letter &amp; A4</div>
+        <h2>Minimalist Home Systems</h2>
+      </div>
+      <div id="products-mount"></div>
+    </section>
+
+    <section id="curated-finds">
+      <div class="section-head">
+        <div class="kicker">Thoughtfully Vetted Household Essentials</div>
+        <h2>Curated Minimalist Home Finds</h2>
+      </div>
+      <div class="finds-grid" id="finds-mount"></div>
+      <div class="disclosure-banner" id="ftc-disclosure"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="pill-nav" id="social-mount" style="margin-bottom:18px;"></div>
+      <p>&copy; <span id="year"></span> <span id="footer-brand">Calm Hearth Studio</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    async function loadStorefront() {
+      const res = await fetch("catalog.json");
+      const data = await res.json();
+
+      document.getElementById("brand-name").textContent = data.brand.name;
+      document.getElementById("footer-brand").textContent = data.brand.name;
+      document.getElementById("brand-tagline").textContent = data.brand.tagline;
+      document.getElementById("brand-bio").textContent = data.brand.bio;
+      document.getElementById("ftc-disclosure").textContent = data.brand.ftc_disclosure;
+
+      const lm = data.lead_magnet;
+      document.getElementById("lead-magnet-mount").innerHTML = `
+        <article class="feature-card">
+          <img src="${lm.image}" alt="${lm.title} printable preview" loading="lazy" />
+          <div>
+            <span class="badge">${lm.badge}</span>
+            <h3 style="font-size:1.7rem;margin-bottom:10px;">${lm.title}</h3>
+            <p class="card-desc">${lm.description}</p>
+            <div class="btn-group">
+              <a class="btn-primary" href="${lm.download_url}" download>${lm.cta_label}</a>
+              <a class="btn-outline" href="${lm.secondary_url}" download>${lm.secondary_label}</a>
+            </div>
+          </div>
+        </article>
+      `;
+
+      document.getElementById("products-mount").innerHTML = data.digital_products.map(p => `
+        <article class="feature-card">
+          <img src="${p.image}" alt="${p.title} bundle preview" loading="lazy" />
+          <div>
+            <span class="badge">${p.badge}</span>
+            <h3 style="font-size:1.75rem;">${p.title}</h3>
+            <div class="price-row"><span class="price-tag">${p.price}</span><span style="color:#6E6A63;font-size:0.86rem;">USD · One-time payment</span></div>
+            <p class="card-desc">${p.description}</p>
+            <div class="btn-group">
+              <a class="btn-primary" href="${p.checkout_url}" target="_blank" rel="noopener noreferrer">${p.cta_label}</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("finds-mount").innerHTML = data.affiliate_finds.map(f => `
+        <article class="find-card">
+          <div>
+            <span class="find-cat">${f.category}</span>
+            <h3>${f.title}</h3>
+            <p>${f.note}</p>
+          </div>
+          <a class="find-link" href="${f.url}" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Amazon &rarr;</a>
+        </article>
+      `).join("");
+
+      document.getElementById("social-mount").innerHTML = data.brand.socials.map(s => `
+        <a class="pill-link" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>
+      `).join("");
+    }
+
+    loadStorefront().catch(err => console.error("Failed to load storefront catalog:", err));
+  </script>
+</body>
+</html>

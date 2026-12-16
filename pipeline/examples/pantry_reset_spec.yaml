@@ -1,0 +1,47 @@
+title: "3-Minute Minimalist Pantry Reset"
+voice: "en-US-AvaNeural"
+rate: "+0%"
+
+voice_over_script: >
+  Does opening your kitchen pantry feel overwhelming before breakfast even starts?
+  Try this calm three-minute reset.
+  Group dry essentials into clear airtight jars, place everyday items at eye level,
+  and tuck backup packets inside woven linen bins.
+  In just minutes, your shelf feels peaceful, tidy, and effortless to maintain.
+  Grab our free evening reset checklist through the link below.
+
+scenes:
+  - image: "sample_assets/scene_1_hook.png"
+    motion: "zoom_in"
+  - image: "sample_assets/scene_2_method.png"
+    motion: "macro_pan"
+  - image: "sample_assets/scene_3_result.png"
+    motion: "pull_back"
+
+pin:
+  kicker: "Minimalist Kitchen Routine"
+  headline: "3-Minute Calm Pantry Reset"
+  subtitle: "Simple airtight jars & linen bins for a clutter-free morning"
+  cta_label: "Free Reset Checklist"
+
+affiliate_finds:
+  - label: "Airtight Glass Pantry Jars (Bamboo Lids)"
+    url: "https://www.amazon.com/s?k=airtight+glass+pantry+jars+bamboo+lid&tag=YOURTAG-20"
+  - label: "Minimalist Woven Linen Storage Bins"
+    url: "https://www.amazon.com/s?k=minimalist+linen+pantry+storage+bins&tag=YOURTAG-20"
+
+seo:
+  youtube_title: "3-Minute Minimalist Pantry Reset for a Calm Morning #minimalisthome"
+  youtube_hook: "A quiet, clutter-free pantry makes every morning smoother. Here is our simple 3-minute minimalist pantry reset using airtight glass jars and neutral linen bins."
+  pinterest_title: "3-Minute Minimalist Pantry Reset | Calm Kitchen Organization Ideas"
+  pinterest_description: "Transform an overwhelming kitchen pantry in just 3 minutes with clear airtight jars, eye-level grouping, and woven linen storage bins. Download our free 15-Minute Evening Home Reset printable checklist."
+  pinterest_alt: "Minimalist sunlit kitchen pantry organized with glass bamboo-lid jars and cream linen storage bins, styled in warm cream and pastel sage tones."
+  tags:
+    - minimalisthome
+    - pantryorganization
+    - calmhome
+    - declutter
+    - homereset
+    - minimalistkitchen
+    - tidyhome
+    - cleanwithme
