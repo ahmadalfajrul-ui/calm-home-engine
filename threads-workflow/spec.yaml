@@ -1,0 +1,127 @@
+# ==============================================================================
+# THREADS VIDEO WORKFLOW — SPEC DRIVEN (1 YAML -> 1 VIDEO SIAP UPLOAD)
+# Mengikuti alur Claude Labs / Drive:
+#   1. Script & Spec (file ini)
+#   2. Audio First (edge-tts + trim hening + SFX non-musik + -16 LUFS) -> timeline.json
+#   3. Still Preview (PNG tiap scene untuk approval visual)
+#   4. Test Render 480p (cek ritme & sinkronisasi cepat)
+#   5. Final Render 1080p MP4 + QA Contact Sheet
+#   6. Upload Threads via Graph API
+# ==============================================================================
+
+project:
+  id: "reset_15_menit"
+  title: "Aturan 15 Menit Sebelum Tidur"
+  brand_name: "Calm Hearth Studio"
+  brand_handle: "@calmhearthstudio"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+    safe_margin_x: 96
+    safe_margin_top: 200
+    safe_margin_bottom: 300
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "+3%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.80
+  sfx:
+    enabled: true
+    # 100% non-musik (filtered air noise whoosh & short soft tactile click/pop)
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg_cream: "#FAF7F2"
+  bg_oat: "#EFE9DD"
+  sage: "#8C9F86"
+  deep_sage: "#4E614B"
+  charcoal: "#2C2E2A"
+  taupe: "#6E6A63"
+  sand: "#DDD4C4"
+  accent_clay: "#C47D56"
+  caption_bg: "rgba(44, 46, 42, 0.90)"
+  caption_text: "#FAF7F2"
+  caption_highlight: "#E6C78B"
+
+scenes:
+  - id: "scene_01_hook"
+    type: "hook"
+    badge: "CALM HOME SYSTEM"
+    headline: "Reset 15 Menit"
+    subheadline: "Sebelum Tidur"
+    kicker: "Biar pagi terasa tenang, bukan chaos"
+    narration: "Capek bangun pagi langsung lihat rumah berantakan? Coba aturan lima belas menit sebelum tidur."
+    captions:
+      - "Capek bangun pagi langsung lihat rumah berantakan?"
+      - "Coba aturan 15 menit sebelum tidur."
+    sfx_cue: "pop"
+
+  - id: "scene_02_step1"
+    type: "step_timer"
+    step_num: "01"
+    minutes: "5 MENIT"
+    badge: "LANGKAH PERTAMA"
+    headline: "Meja Utama & Dapur"
+    bullet_1: "Kosongkan permukaan meja utama"
+    bullet_2: "Cuci piring tersisa sebelum tidur"
+    narration: "Lima menit pertama, kosongkan meja utama dan cuci piring yang tersisa agar dapur bersih saat subuh."
+    captions:
+      - "5 menit pertama: kosongkan meja utama"
+      - "dan cuci piring tersisa sebelum tidur."
+    sfx_cue: "whoosh"
+
+  - id: "scene_03_step2_3"
+    type: "checklist"
+    badge: "10 MENIT BERIKUTNYA"
+    headline: "Tutup Hari dengan Rapi"
+    items:
+      - num: "02"
+        duration: "5 mnt"
+        title: "Kembalikan Barang Nyasar"
+        desc: "Satu keranjang keliling ruang tamu"
+      - num: "03"
+        duration: "5 mnt"
+        title: "Siapkan Kebutuhan Besok"
+        desc: "Pakaian, tas, dan daftar 3 prioritas"
+    narration: "Lima menit berikutnya, kembalikan barang yang nyasar ke tempatnya. Lalu lima menit terakhir, siapkan kebutuhan besok pagi."
+    captions:
+      - "5 menit: kembalikan barang ke tempatnya."
+      - "5 menit terakhir: siapkan kebutuhan besok."
+    sfx_cue: "whoosh"
+
+  - id: "scene_04_cta"
+    type: "cta"
+    badge: "SIMPAN UNTUK MALAM INI"
+    headline: "Pagi Tenang Dimulai Malam Ini"
+    stats:
+      - value: "15 mnt"
+        label: "Durasi"
+      - value: "3 step"
+        label: "Sederhana"
+      - value: "0 stres"
+        label: "Saat Bangun"
+    cta_text: "Checklist PDF Gratis — Cek Link di Bio"
+    narration: "Lima belas menit malam ini bikin pagimu jauh lebih tenang. Simpan utas ini, dan ambil checklist gratisnya di bio."
+    captions:
+      - "15 menit malam ini, pagi jauh lebih tenang."
+      - "Simpan & cek checklist gratis di bio."
+    sfx_cue: "whoosh"
+
+threads_post:
+  caption: |
+    Rumah rapi di pagi hari bukan soal rajin beres-beres berjam-jam — tapi soal 15 menit tenang sebelum tidur.
+
+    Rumus 5-5-5 yang selalu berhasil:
+    • 5 menit: kosongkan meja utama & wastafel
+    • 5 menit: kembalikan barang yang nyasar
+    • 5 menit: siapkan pakaian & 3 prioritas besok
+
+    Simpan buat dicoba malam ini. Checklist PDF gratis (A4 & Letter) ada di bio.
+
+    #MinimalistHome #RumahRapi #EveningReset #CalmLiving

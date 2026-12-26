@@ -6,6 +6,7 @@ output/
 *.mp3
 *.wav
 !site/assets/previews/*.png
+!site/media/*.mp4
 !products/dist/*.pdf
 .env
 *.secret
