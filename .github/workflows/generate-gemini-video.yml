@@ -25,6 +25,11 @@ on:
           - 720p
           - 1080p
           - 4k
+      duration:
+        description: "Durasi detik untuk mode single (kosong = default YAML 15s; coba 10 untuk lebih cepat)"
+        required: false
+        default: ""
+        type: string
       aspect_ratio:
         description: "Rasio aspek video"
         required: true
@@ -82,14 +87,17 @@ jobs:
         run: |
           EXTRA_FLAGS=""
           if [ "${{ inputs.threads_letterbox }}" = "true" ]; then
-            EXTRA_FLAGS="--threads-letterbox"
+            EXTRA_FLAGS="$EXTRA_FLAGS --threads-letterbox"
           fi
-          python3 run_gemini_video.py \
+          if [ -n "${{ inputs.duration }}" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --duration ${{ inputs.duration }}"
+          fi
+          python3 -u run_gemini_video.py \
             --job "${{ inputs.job }}" \
             --mode "${{ inputs.mode }}" \
             --resolution "${{ inputs.resolution }}" \
             --aspect-ratio "${{ inputs.aspect_ratio }}" \
-            --timeout 900 \
+            --timeout 480 \
             $EXTRA_FLAGS
 
       - name: Upload generated MP4 and QA contact sheet as Artifact
