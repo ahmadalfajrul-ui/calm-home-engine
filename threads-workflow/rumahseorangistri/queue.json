@@ -1,0 +1,132 @@
+{
+  "account": "@rumahseorangistri",
+  "bio_link": "https://lynk.id/rumahseorangistri",
+  "schedule_wib": [
+    "Mon 10:30 WIB",
+    "Tue 20:15 WIB",
+    "Thu 10:30 WIB",
+    "Sat 20:15 WIB"
+  ],
+  "episodes": [
+    {
+      "id": "rsi_01_perantara_ujian",
+      "spec": "specs/rsi_01_perantara_ujian.yaml",
+      "pillar": "reframing_ujian",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_02_doa_pandangan_suami",
+      "spec": "specs/rsi_02_doa_pandangan_suami.yaml",
+      "pillar": "doa_spesifik",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_03_adab_lisan_istri",
+      "spec": "specs/rsi_03_adab_lisan_istri.yaml",
+      "pillar": "faidah_ulama",
+      "cta_type": "funnel",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_04_lelah_jadi_pahala",
+      "spec": "specs/rsi_04_lelah_jadi_pahala.yaml",
+      "pillar": "reframing_ujian",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_05_doa_rezeki_berkah",
+      "spec": "specs/rsi_05_doa_rezeki_berkah.yaml",
+      "pillar": "doa_spesifik",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_06_ketaatan_maruf",
+      "spec": "specs/rsi_06_ketaatan_maruf.yaml",
+      "pillar": "faidah_ulama",
+      "cta_type": "funnel",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_07_ekspektasi_sempurna",
+      "spec": "specs/rsi_07_ekspektasi_sempurna.yaml",
+      "pillar": "reframing_ujian",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_08_doa_ketenangan_rumah",
+      "spec": "specs/rsi_08_doa_ketenangan_rumah.yaml",
+      "pillar": "doa_spesifik",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_09_memperlakukan_pasangan",
+      "spec": "specs/rsi_09_memperlakukan_pasangan.yaml",
+      "pillar": "faidah_ulama",
+      "cta_type": "funnel",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_10_senyum_di_rumah",
+      "spec": "specs/rsi_10_senyum_di_rumah.yaml",
+      "pillar": "reframing_ujian",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_11_doa_sehidup_sesurga",
+      "spec": "specs/rsi_11_doa_sehidup_sesurga.yaml",
+      "pillar": "doa_spesifik",
+      "cta_type": "engagement",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    },
+    {
+      "id": "rsi_12_dzikir_sela_aktivitas",
+      "spec": "specs/rsi_12_dzikir_sela_aktivitas.yaml",
+      "pillar": "faidah_ulama",
+      "cta_type": "funnel",
+      "status": "pending",
+      "published_at": null,
+      "ig_media_id": null,
+      "permalink": null
+    }
+  ]
+}

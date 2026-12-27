@@ -72,6 +72,50 @@ def load_credentials(creds_path: Path) -> tuple[str, str, str]:
     return token, uid, base
 
 
+import re
+
+HASHTAG_RE = re.compile(r"#[\w\u00C0-\u024F]+")
+MENTION_RE = re.compile(r"@[A-Za-z0-9._]+")
+GENERIC_BISMILLAH_RE = re.compile(r"^\s*(﷽|bismillahirrahmanirrahim\b)", re.IGNORECASE)
+
+
+def validate_caption_rules(spec: dict, caption: str) -> None:
+    if len(caption) > 2200:
+        raise ValueError(f"Caption terlalu panjang ({len(caption)} karakter; batas Instagram 2.200 karakter).")
+
+    ig_block = spec.get("instagram_post") or {}
+    rules = ig_block.get("caption_rules") or {}
+    if not rules:
+        return
+
+    first_line = (caption.splitlines()[0] if caption.splitlines() else "").strip()
+    if rules.get("forbid_generic_bismillah_opener") and GENERIC_BISMILLAH_RE.match(first_line):
+        raise ValueError("Caption ditolak guardrail: baris pertama tidak boleh memakai pembuka generik Bismillah.")
+
+    max_hashtags = rules.get("max_hashtags")
+    if max_hashtags is not None:
+        tags = HASHTAG_RE.findall(caption)
+        if len(tags) > int(max_hashtags):
+            raise ValueError(f"Caption ditolak guardrail: jumlah hashtag {len(tags)} melebihi batas {max_hashtags}.")
+
+    expected_handle = (rules.get("expected_handle") or "").strip().lower()
+    if expected_handle:
+        if expected_handle not in caption.lower():
+            raise ValueError(f"Caption ditolak guardrail: handle wajib '{expected_handle}' tidak ditemukan.")
+        # Deteksi typo mirip handle utama (mis. @rumahseorsngistri)
+        allowed_mentions = {m.lower() for m in rules.get("allowed_mentions") or []}
+        allowed_mentions.add(expected_handle)
+        for m in MENTION_RE.findall(caption):
+            ml = m.rstrip(".").lower()
+            if ml not in allowed_mentions and expected_handle[1:6] in ml:
+                raise ValueError(f"Caption ditolak guardrail: kemungkinan typo handle '{m.rstrip('.')}' (seharusnya '{expected_handle}').")
+
+    required_substrings = rules.get("required_substrings") or []
+    for req in required_substrings:
+        if req.lower() not in caption.lower():
+            raise ValueError(f"Caption ditolak guardrail: frasa wajib '{req}' tidak ditemukan.")
+
+
 def publish_instagram(
     spec_path: Path,
     video_url: str | None,
@@ -79,6 +123,7 @@ def publish_instagram(
     share_to_feed: bool,
     creds_path: Path,
     dry_run: bool,
+    result_json: Path | None = None,
 ) -> dict | None:
     if not video_url and not image_url:
         raise ValueError("Wajib isi --video-url (untuk Reels) atau --image-url (untuk Foto).")
@@ -89,8 +134,7 @@ def publish_instagram(
     ig_block = spec.get("instagram_post") or {}
     caption = (ig_block.get("caption") or (spec.get("threads_post") or {}).get("caption") or "").strip()
 
-    if len(caption) > 2200:
-        raise ValueError(f"Caption terlalu panjang ({len(caption)} karakter; batas Instagram 2.200 karakter).")
+    validate_caption_rules(spec, caption)
 
     if video_url:
         payload = {
@@ -109,8 +153,14 @@ def publish_instagram(
     print(f"[instagram] Media URL: {video_url or image_url}")
 
     if dry_run:
-        print("[instagram] DRY RUN OK. Payload siap kirim:")
+        print("[instagram] DRY RUN OK (caption guardrails passed). Payload siap kirim:")
         print(json.dumps(payload, indent=2, ensure_ascii=False))
+        if result_json:
+            result_json.parent.mkdir(parents=True, exist_ok=True)
+            result_json.write_text(
+                json.dumps({"dry_run": True, "payload": payload}, indent=2, ensure_ascii=False),
+                encoding="utf-8",
+            )
         return None
 
     token, ig_user_id, graph_base = load_credentials(creds_path)
@@ -143,6 +193,9 @@ def publish_instagram(
     info = http_json(f"{graph_base}/{media_id}?fields=id,permalink,media_type,timestamp,username", token)
     print(f"[instagram] PUBLISHED! Media ID: {media_id}")
     print(f"[instagram] Permalink : {info.get('permalink')}")
+    if result_json:
+        result_json.parent.mkdir(parents=True, exist_ok=True)
+        result_json.write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
     return info
 
 
@@ -154,6 +207,7 @@ def main() -> None:
     parser.add_argument("--image-url", default=None, help="Public HTTPS URL to JPEG/PNG image")
     parser.add_argument("--no-feed", action="store_true", help="Do not share Reel to main profile grid")
     parser.add_argument("--creds-file", type=Path, default=default_creds)
+    parser.add_argument("--result-json", type=Path, default=None, help="Optional path to save publish result JSON")
     parser.add_argument("--dry-run", action="store_true", help="Validate caption & payload without posting")
     args = parser.parse_args()
 
@@ -164,6 +218,7 @@ def main() -> None:
         share_to_feed=not args.no_feed,
         creds_path=args.creds_file,
         dry_run=args.dry_run,
+        result_json=args.result_json,
     )
 
 

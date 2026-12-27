@@ -1,12 +1,15 @@
 name: Analyze Instagram Account (Graph API)
 
 on:
+  schedule:
+    # Evaluasi mingguan setiap Minggu 21:00 WIB (UTC+7 -> 14:00 UTC)
+    - cron: "0 14 * * 0"
   workflow_dispatch:
     inputs:
       target_username:
         description: "Username Instagram target (kosong = akun sendiri; jika beda = pakai Business Discovery)"
         required: false
-        default: ""
+        default: "rumahseorangistri"
         type: string
       limit:
         description: "Jumlah postingan terbaru yang dianalisis (default: 50)"
@@ -62,10 +65,10 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
         run: |
           python3 -u 07_analyze_instagram.py \
-            --target-username "${{ inputs.target_username }}" \
-            --limit "${{ inputs.limit }}" \
-            --days "${{ inputs.days }}" \
-            --tz-offset "${{ inputs.tz_offset }}" \
+            --target-username "${{ inputs.target_username || 'rumahseorangistri' }}" \
+            --limit "${{ inputs.limit || '50' }}" \
+            --days "${{ inputs.days || '30' }}" \
+            --tz-offset "${{ inputs.tz_offset || '7' }}" \
             --out output/ig_analytics
 
       - name: Publish Markdown report to Job Summary

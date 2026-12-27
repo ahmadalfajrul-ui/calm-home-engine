@@ -1,0 +1,216 @@
+name: Publish Reels @rumahseorangistri (Scheduled IG)
+
+on:
+  schedule:
+    # Senin & Kamis 10:30 WIB (UTC+7 -> 03:30 UTC)
+    - cron: "30 3 * * 1,4"
+    # Selasa & Sabtu 20:15 WIB (UTC+7 -> 13:15 UTC)
+    - cron: "15 13 * * 2,6"
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "ID episode spesifik (kosong = otomatis ambil episode pending berikutnya di queue.json)"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Dry-run saja (render + QA + validasi caption tanpa push MP4 & tanpa upload live IG)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "publish-rumahseorangistri-ig"
+  cancel-in-progress: false
+
+jobs:
+  render_and_stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      episode_id: ${{ steps.pick.outputs.episode_id }}
+      should_publish: ${{ steps.pick.outputs.should_publish }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg, fonts, and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-lato fonts-dejavu-core
+          pip install -q edge-tts playwright pyyaml pillow
+          if [ ! -x /usr/bin/google-chrome ]; then
+            playwright install chromium
+          fi
+
+      - name: Validate all 12 specs and pick episode
+        id: pick
+        run: |
+          python3 threads-workflow/rumahseorangistri/run_rsi_queue.py --validate-all
+          TARGET="${{ inputs.episode_id }}"
+          if [ -n "$TARGET" ]; then
+            EP_ID="$TARGET"
+          else
+            EP_ID=$(python3 threads-workflow/rumahseorangistri/run_rsi_queue.py --print-next || true)
+          fi
+          if [ -z "$EP_ID" ]; then
+            echo "Semua episode di queue.json sudah berstatus published."
+            echo "episode_id=" >> "$GITHUB_OUTPUT"
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Selected episode: $EP_ID"
+          echo "episode_id=$EP_ID" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Render audio, stills, 1080p MP4, and run QA
+        if: steps.pick.outputs.episode_id != ''
+        run: |
+          python3 -u threads-workflow/rumahseorangistri/run_rsi_queue.py \
+            --episode "${{ steps.pick.outputs.episode_id }}" \
+            --render
+
+      - name: Dry-run caption & Instagram payload check
+        if: steps.pick.outputs.episode_id != '' && inputs.dry_run == true
+        run: |
+          python3 -u threads-workflow/rumahseorangistri/run_rsi_queue.py \
+            --episode "${{ steps.pick.outputs.episode_id }}" \
+            --publish \
+            --dry-run
+
+      - name: Stage MP4 to site/media/rsi/ and push to main (live mode)
+        if: steps.pick.outputs.should_publish == 'true'
+        run: |
+          EP_ID="${{ steps.pick.outputs.episode_id }}"
+          python3 -u threads-workflow/rumahseorangistri/run_rsi_queue.py \
+            --episode "$EP_ID" \
+            --stage-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "site/media/rsi/${EP_ID}.mp4"
+          if ! git diff --cached --quiet; then
+            git commit -m "media(rsi): stage Reels MP4 for ${EP_ID} (run #${{ github.run_number }})"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Upload rendered stills, QA contact sheet, and MP4 artifact
+        if: steps.pick.outputs.episode_id != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rsi-${{ steps.pick.outputs.episode_id }}-run-${{ github.run_number }}
+          path: |
+            threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/stills/stills_preview_grid.png
+            threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/qa/qa_contact_sheet.png
+            threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/qa/qa_report.json
+            threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/${{ steps.pick.outputs.episode_id }}.mp4
+          retention-days: 14
+
+      - name: Write dry-run summary
+        if: steps.pick.outputs.episode_id != '' && inputs.dry_run == true
+        run: |
+          EP_ID="${{ steps.pick.outputs.episode_id }}"
+          {
+            echo "## Dry-Run Reels @rumahseorangistri — \`${EP_ID}\`"
+            echo "- Status: **Render + QA + Guardrail Caption LULUS** (tidak diunggah ke Instagram)"
+            echo "- Preview visual & QA contact sheet tersedia pada Artifact \`rsi-${EP_ID}-run-${{ github.run_number }}\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy_pages:
+    needs: render_and_stage
+    if: needs.render_and_stage.outputs.should_publish == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  publish_instagram:
+    needs: [render_and_stage, deploy_pages]
+    if: needs.render_and_stage.outputs.should_publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install -q pyyaml
+
+      - name: Wait for GitHub Pages HTTPS URL & Publish to @rumahseorangistri
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          EP_ID="${{ needs.render_and_stage.outputs.episode_id }}"
+          if [ -z "$INSTAGRAM_ACCESS_TOKEN" ] || [ -z "$INSTAGRAM_USER_ID" ]; then
+            echo "::error::Secret INSTAGRAM_ACCESS_TOKEN atau INSTAGRAM_USER_ID belum diset."
+            exit 1
+          fi
+          python3 -u threads-workflow/rumahseorangistri/run_rsi_queue.py \
+            --episode "$EP_ID" \
+            --wait-url \
+            --publish \
+            --cleanup-keep 3
+
+      - name: Commit updated queue.json and cleanup old MP4s
+        run: |
+          EP_ID="${{ needs.render_and_stage.outputs.episode_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add threads-workflow/rumahseorangistri/queue.json site/media/rsi/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(rsi): mark ${EP_ID} published in queue.json (run #${{ github.run_number }})"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Publish live summary
+        run: |
+          EP_ID="${{ needs.render_and_stage.outputs.episode_id }}"
+          RES="threads-workflow/output/rsi/${EP_ID}/publish_result.json"
+          {
+            echo "## Published Reels @rumahseorangistri — \`${EP_ID}\`"
+            if [ -f "$RES" ]; then
+              echo '```json'
+              cat "$RES"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

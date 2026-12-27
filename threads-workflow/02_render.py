@@ -21,6 +21,13 @@ from playwright.sync_api import sync_playwright
 CHROME_PATH = "/usr/bin/google-chrome"
 
 
+def launch_browser(p):
+    args = ["--no-sandbox", "--disable-gpu"]
+    if Path(CHROME_PATH).exists():
+        return p.chromium.launch(executable_path=CHROME_PATH, args=args)
+    return p.chromium.launch(args=args)
+
+
 def build_stills_grid(still_paths: list[Path], out_grid: Path) -> None:
     if not still_paths:
         return
@@ -43,7 +50,14 @@ def build_stills_grid(still_paths: list[Path], out_grid: Path) -> None:
     canvas.save(out_grid, quality=92)
 
 
-def render(timeline_path: Path, template_path: Path, out_dir: Path, mode: str, show_safe_zone: bool = False) -> None:
+def render(
+    timeline_path: Path,
+    template_path: Path,
+    out_dir: Path,
+    mode: str,
+    show_safe_zone: bool = False,
+    output_name: str | None = None,
+) -> None:
     timeline = json.loads(timeline_path.read_text(encoding="utf-8"))
     fmt = timeline["project"]["format"]
     base_w = int(fmt.get("width", 1080))
@@ -61,7 +75,7 @@ def render(timeline_path: Path, template_path: Path, out_dir: Path, mode: str, s
         stills_dir.mkdir(parents=True, exist_ok=True)
         still_paths = []
         with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=CHROME_PATH, args=["--no-sandbox", "--disable-gpu"])
+            browser = launch_browser(p)
             page = browser.new_page(viewport={"width": base_w, "height": base_h}, device_scale_factor=1)
             page.goto(template_url, wait_until="load")
             page.evaluate("([data, safe]) => window.initTimeline(data, safe)", [timeline, show_safe_zone])
@@ -86,12 +100,12 @@ def render(timeline_path: Path, template_path: Path, out_dir: Path, mode: str, s
         width, height, fps = 480, 854, 15
         crf = "24"
         preset = "veryfast"
-        out_mp4 = out_dir / f"{project_id}_test_480p.mp4"
+        out_mp4 = out_dir / (output_name or f"{project_id}_test_480p.mp4")
     else:
         width, height, fps = base_w, base_h, base_fps
         crf = "18"
         preset = "medium"
-        out_mp4 = out_dir / f"{project_id}_threads_1080p.mp4"
+        out_mp4 = out_dir / (output_name or f"{project_id}_threads_1080p.mp4")
 
     scale = width / base_w
     total_frames = int(math.ceil(total_dur * fps))
@@ -123,7 +137,7 @@ def render(timeline_path: Path, template_path: Path, out_dir: Path, mode: str, s
     assert proc.stdin is not None
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=CHROME_PATH, args=["--no-sandbox", "--disable-gpu"])
+        browser = launch_browser(p)
         page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
         page.goto(template_url, wait_until="load")
         if abs(scale - 1.0) > 1e-4:
@@ -161,9 +175,10 @@ def main() -> None:
     parser.add_argument("--template", type=Path, default=Path("scene_renderer.html"))
     parser.add_argument("--out", type=Path, default=Path("output"))
     parser.add_argument("--mode", choices=["stills", "test", "final"], required=True)
-    parser.add_argument("--safe-zone", action="store_true", help="Overlay Threads safe-zone guide")
+    parser.add_argument("--output-name", default=None, help="Optional custom output MP4 filename")
+    parser.add_argument("--safe-zone", action="store_true", help="Overlay safe-zone guide")
     args = parser.parse_args()
-    render(args.timeline, args.template, args.out, args.mode, args.safe_zone)
+    render(args.timeline, args.template, args.out, args.mode, args.safe_zone, args.output_name)
 
 
 if __name__ == "__main__":

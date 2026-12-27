@@ -1,0 +1,105 @@
+project:
+  id: "rsi_09_memperlakukan_pasangan"
+  title: "Faidah Ulama: Ukuran Lembutnya Rumah Tangga"
+  brand_name: "Rumah Seorang Istri"
+  brand_handle: "@rumahseorangistri"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "-4%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.85
+  sfx:
+    enabled: true
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg: "#FDF8F5"
+  rose: "#C48489"
+  sage: "#6A7D67"
+  ink: "#362B28"
+
+scenes:
+  - id: "s01_hook"
+    type: "quote_hook"
+    badge: "FAIDAH ULAMA"
+    headline: "Ukuran Terbaik Akhlak Kita"
+    emphasis: "Adalah Saat Bersama Pasangan"
+    kicker: "Bukan hanya ramah kepada orang lain di luar rumah"
+    narration: "Ukuran terbaik dari indahnya akhlak seseorang bukan saat ia ramah kepada orang asing, melainkan bagaimana ia memperlakukan pasangannya di rumah."
+    captions:
+      - "Ukuran terbaik akhlak kita bukan di luar rumah,"
+      - "tapi bagaimana kita memperlakukan pasangan."
+    sfx_cue: "pop"
+
+  - id: "s02_faidah"
+    type: "reflection"
+    badge: "NASIHAT PARA ULAMA"
+    headline: "Saling Menjaga Kehormatan & Perasaan"
+    quote: "Perlakukan pasanganmu sebagaimana engkau ridha keluargamu sendiri diperlakukan dengan lembut."
+    points:
+      - "Hindari ucapan kasar saat berbeda pendapat."
+      - "Jaga aib pasangan agar tidak keluar dari dinding rumah."
+      - "Dahulukan kasih sayang daripada ingin menang sendiri."
+    source: "Faidah Syarh al-Mumti' & Adab Suami Istri"
+    narration: "Hindari ucapan kasar saat berbeda pendapat, jaga aib pasangan di dalam rumah, dan dahulukan kasih sayang daripada sekadar ingin menang sendiri."
+    captions:
+      - "Hindari ucapan kasar, jaga aib pasangan,"
+      - "dan dahulukan kasih sayang di dalam rumah."
+    sfx_cue: "whoosh"
+
+  - id: "s03_doa"
+    type: "doa_card"
+    badge: "DOA KASIH SAYANG"
+    arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً"
+    doa_text: "Ya Allah, karuniakanlah kelembutan dan kesabaran kepada setiap suami dan istri yang berusaha berbuat baik kepada pasangannya."
+    closing_note: "Sebaik-baik kalian adalah yang paling baik pada keluarganya"
+    narration: "Ya Allah, karuniakanlah kelembutan dan kesabaran kepada setiap suami dan istri yang berusaha berbuat baik kepada pasangannya. Aamiin."
+    captions:
+      - "Ya Allah, karuniakan kelembutan dan kesabaran"
+      - "kepada setiap suami dan istri."
+    sfx_cue: "whoosh"
+
+  - id: "s04_cta"
+    type: "cta_closing"
+    cta_variant: "funnel"
+    badge: "PERPUSTAKAAN RUMAH SEORANG ISTRI"
+    headline: "Koleksi Faidah & Panduan Keluarga Sakinah"
+    action_pills:
+      - "Faidah Ulama"
+      - "Doa Keluarga"
+      - "Adab Pasangan"
+    cta_text: "Buka Perpustakaan di Bio"
+    cta_sub: "Klik link di bio · @rumahseorangistri"
+    narration: "Simpan dan bagikan pengingat ini ke pasanganmu, lalu temukan bacaan ilmu rumah tangga lengkap di Perpustakaan Rumah Seorang Istri lewat link di bio."
+    captions:
+      - "Bacaan lengkap ilmu & doa rumah tangga"
+      - "ada di Perpustakaan Rumah Seorang Istri di bio."
+    sfx_cue: "whoosh"
+
+instagram_post:
+  caption_rules:
+    expected_handle: "@rumahseorangistri"
+    max_hashtags: 3
+    forbid_generic_bismillah_opener: true
+    required_substrings:
+      - "Perpustakaan Rumah Seorang Istri"
+      - "bio"
+  caption: |
+    🌷 Sebaik-baik akhlak seorang mukmin terlihat dari bagaimana ia memperlakukan pasangannya di rumah — bukan hanya saat ramah di hadapan orang lain.
+
+    Para ulama mengingatkan agar kita memperlakukan pasangan dengan kelembutan yang kita sendiri inginkan bila keluarga kita diperlakukan demikian. Saat berbeda pendapat, pilihlah kasih sayang daripada sekadar ingin menang sendiri.
+
+    📚 Kumpulan faidah rumah tangga, doa harian, dan panduan istri shalihah sudah kami siapkan di Perpustakaan Rumah Seorang Istri — klik link di bio ya 🤍
+
+    ♻️ Bagikan ke pasanganmu, simpan sebagai pengingat, dan follow @rumahseorangistri.
+
+    #nasihatpernikahan #suamiistri #rumahtanggaislami

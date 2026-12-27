@@ -7,6 +7,7 @@ output/
 *.wav
 !site/assets/previews/*.png
 !site/media/*.mp4
+!site/media/rsi/*.mp4
 !products/dist/*.pdf
 .env
 *.secret

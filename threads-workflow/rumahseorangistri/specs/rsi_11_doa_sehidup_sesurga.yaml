@@ -1,0 +1,100 @@
+project:
+  id: "rsi_11_doa_sehidup_sesurga"
+  title: "Doa Sehidup Sesurga Bersama Pasangan"
+  brand_name: "Rumah Seorang Istri"
+  brand_handle: "@rumahseorangistri"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "-4%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.85
+  sfx:
+    enabled: true
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg: "#FDF8F5"
+  rose: "#C48489"
+  sage: "#6A7D67"
+  ink: "#362B28"
+
+scenes:
+  - id: "s01_hook"
+    type: "quote_hook"
+    badge: "DOA CINTA ABADI"
+    headline: "Suamiku Bukan Hanya Pasangan Hidup"
+    emphasis: "Tapi Sahabat Menuju Surga"
+    kicker: "Karena cinta sejati tidak berhenti di dunia saja"
+    narration: "Cinta yang paling indah bukan hanya tentang rasa di awal pernikahan, melainkan tentang dua hati yang saling menggandeng menuju surga Allah."
+    captions:
+      - "Cinta paling indah bukan hanya tentang rasa,"
+      - "tapi dua hati yang saling menggandeng ke surga."
+    sfx_cue: "pop"
+
+  - id: "s02_doa"
+    type: "doa_card"
+    badge: "DOA SEHIDUP SESURGA"
+    arabic: "اللَّهُمَّ اجْمَعْنَا فِي الْجَنَّةِ"
+    doa_text: "Ya Allah, jaga cinta kami di atas sunnah, kuatkan kami saling mengingatkan dalam ketaatan, dan kumpulkan kami kembali di surga-Mu."
+    closing_note: "Sehidup di dunia, sesurga di akhirat"
+    narration: "Ya Allah, jaga cinta kami di atas sunnah, kuatkan kami saling mengingatkan dalam kebaikan, dan kumpulkan kami kembali di surga-Mu kelak."
+    captions:
+      - "Ya Allah, jaga cinta kami di atas sunnah,"
+      - "dan kumpulkan kami kembali di surga-Mu."
+    sfx_cue: "whoosh"
+
+  - id: "s03_reflection"
+    type: "reflection"
+    badge: "TEMAN BERTUMBUH"
+    headline: "Tanda Pernikahan yang Menuju Surga"
+    points:
+      - "Saling mengingatkan shalat dan ibadah dengan cara yang lembut."
+      - "Saling memaafkan sebelum amarah bertahan hingga esok pagi."
+      - "Saling menyebut nama pasangan di sepertiga malam terakhir."
+    source: "Pengingat Suami Istri"
+    narration: "Saling mengingatkan dalam ibadah dengan lembut, cepat memaafkan sebelum tidur, dan menyebut nama pasangan dalam doa di malam hari."
+    captions:
+      - "Saling mengingatkan ibadah, cepat memaafkan,"
+      - "dan menyebut namanya di doa malam."
+    sfx_cue: "whoosh"
+
+  - id: "s04_cta"
+    type: "cta_closing"
+    cta_variant: "engagement"
+    badge: "AAMIIN-KAN BERSAMA"
+    headline: "Semoga Allah Kumpulkan Kita di Jannah-Nya"
+    action_pills:
+      - "Tulis Aamiin"
+      - "Simpan"
+      - "Kirim ke Suami"
+    cta_text: "Follow @rumahseorangistri"
+    cta_sub: "Doa • Rumah Tangga • Ilmu Setiap Hari"
+    narration: "Jika kamu juga berharap dipersatukan kembali bersama pasanganmu di surga, tulis Aamiin di kolom komentar dan kirimkan doa ini padanya."
+    captions:
+      - "Tulis Aamiin di kolom komentar,"
+      - "kirimkan doa ini kepada pasanganmu."
+    sfx_cue: "whoosh"
+
+instagram_post:
+  caption_rules:
+    expected_handle: "@rumahseorangistri"
+    max_hashtags: 3
+    forbid_generic_bismillah_opener: true
+  caption: |
+    🤍 Suamiku bukan hanya pasangan hidup di dunia, tetapi juga sahabat terbaik untuk saling mengingatkan menuju ridha Allah.
+
+    Semoga Allah menjaga cinta di rumah tangga kita di atas ketaatan, melembutkan hati untuk cepat saling memaafkan, dan mengumpulkan kita kembali di surga-Nya kelak. Aamiin.
+
+    💬 Jika ini juga doamu bersama pasangan, tulis "Aamiin" di kolom komentar dan kirimkan postingan ini padanya.
+    📌 Simpan & follow @rumahseorangistri untuk pengingat harian.
+
+    #suamiistri #pernikahan #keluargasakinah

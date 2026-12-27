@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rumah Seorang Istri — Reels Frame Renderer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #FDF8F5;
+      font-family: 'Lato', 'DejaVu Sans', sans-serif;
+      color: #362B28;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 14%, #FFFDFB 0%, #FDF8F5 52%, #F3E9E2 100%);
+    }
+
+    /* Subtle Islamic arch & botanical soft glow backdrop */
+    .bg-arch-outer {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 1740px;
+      border-radius: 480px 480px 44px 44px;
+      border: 2px solid rgba(196, 132, 137, 0.18);
+      pointer-events: none;
+    }
+
+    .bg-arch-inner {
+      position: absolute;
+      top: 112px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 916px;
+      height: 1696px;
+      border-radius: 458px 458px 34px 34px;
+      border: 1.5px solid rgba(106, 125, 103, 0.14);
+      pointer-events: none;
+    }
+
+    .bg-glow-top {
+      position: absolute;
+      top: -180px;
+      right: -140px;
+      width: 640px;
+      height: 640px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 132, 137, 0.14) 0%, rgba(196, 132, 137, 0) 72%);
+      pointer-events: none;
+    }
+
+    .bg-glow-bottom {
+      position: absolute;
+      bottom: -200px;
+      left: -160px;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(106, 125, 103, 0.13) 0%, rgba(106, 125, 103, 0) 72%);
+      pointer-events: none;
+    }
+
+    /* Top Safe Zone Bar (clears Instagram Reels top UI) */
+    #top-bar {
+      position: absolute;
+      top: 192px;
+      left: 110px;
+      right: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 20;
+    }
+
+    .progress-segments {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .seg-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(106, 125, 103, 0.18);
+      overflow: hidden;
+    }
+
+    .seg-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #C48489 0%, #6A7D67 100%);
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #766660;
+      font-weight: 700;
+    }
+
+    .brand-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #C48489;
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+
+    /* Main Content Safe Canvas (symmetrical 110px safe margins inside arch) */
+    #scene-mount {
+      position: absolute;
+      top: 296px;
+      left: 110px;
+      right: 110px;
+      bottom: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: #F6E9E8;
+      border: 1.5px solid #E4C9C7;
+      color: #8E5157;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .pill-badge.sage {
+      background: #ECF1EA;
+      border-color: #CEDAC9;
+      color: #4D624A;
+    }
+
+    .serif-title {
+      font-family: 'EB Garamond', 'Liberation Serif', 'DejaVu Serif', serif;
+      font-weight: 600;
+      color: #362B28;
+      text-align: center;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle-text {
+      font-size: 32px;
+      color: #766660;
+      text-align: center;
+      line-height: 1.48;
+      font-weight: 500;
+    }
+
+    .editorial-card {
+      width: 100%;
+      background: rgba(255, 253, 251, 0.94);
+      border: 2px solid #E9DBD2;
+      border-radius: 36px;
+      box-shadow: 0 24px 60px rgba(54, 43, 40, 0.07);
+    }
+
+    .arabic-accent {
+      font-family: 'DejaVu Serif', 'FreeSerif', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      color: #8E5157;
+      text-align: center;
+    }
+
+    /* Synced Caption Box inside Instagram Reels Safe Zone */
+    #caption-wrap {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      bottom: 318px;
+      display: flex;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    #caption-box {
+      max-width: 868px;
+      padding: 22px 36px;
+      border-radius: 26px;
+      background: rgba(54, 43, 40, 0.90);
+      color: #FDF8F5;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.38;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(34, 24, 21, 0.22);
+      border: 1.5px solid rgba(253, 248, 245, 0.14);
+    }
+
+    .cap-active {
+      color: #F4D4C8;
+    }
+
+    #safe-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+    #safe-overlay .box {
+      position: absolute;
+      top: 192px;
+      bottom: 310px;
+      left: 88px;
+      right: 124px;
+      border: 3px dashed rgba(196, 132, 137, 0.75);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="bg-glow-top"></div>
+    <div class="bg-glow-bottom"></div>
+    <div class="bg-arch-outer"></div>
+    <div class="bg-arch-inner"></div>
+
+    <div id="top-bar">
+      <div class="progress-segments" id="progress-segments"></div>
+      <div class="brand-row">
+        <div><span class="brand-dot"></span><span id="brand-name">RUMAH SEORANG ISTRI</span></div>
+        <div id="scene-counter">01 / 04</div>
+      </div>
+    </div>
+
+    <div id="scene-mount"></div>
+
+    <div id="caption-wrap">
+      <div id="caption-box"></div>
+    </div>
+
+    <div id="safe-overlay"><div class="box"></div></div>
+  </div>
+
+  <script>
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeOutBack = (x) => {
+      const t = clamp01(x);
+      const c1 = 1.4;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const esc = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    let TIMELINE = null;
+
+    window.initTimeline = function (data, showSafeZone = false) {
+      TIMELINE = data;
+      document.getElementById('brand-name').textContent =
+        (data.project.brand_name || 'RUMAH SEORANG ISTRI').toUpperCase();
+      document.getElementById('safe-overlay').style.display = showSafeZone ? 'block' : 'none';
+
+      const segWrap = document.getElementById('progress-segments');
+      segWrap.innerHTML = '';
+      data.scenes.forEach((_, idx) => {
+        const track = document.createElement('div');
+        track.className = 'seg-track';
+        const fill = document.createElement('div');
+        fill.className = 'seg-fill';
+        fill.id = `seg-fill-${idx}`;
+        track.appendChild(fill);
+        segWrap.appendChild(track);
+      });
+    };
+
+    function renderQuoteHook(scene, localT) {
+      const pBadge = easeOutCubic(localT / 0.42);
+      const pArt = easeOutBack((localT - 0.08) / 0.65);
+      const pTitle = easeOutCubic((localT - 0.18) / 0.55);
+      const pSub = easeOutCubic((localT - 0.42) / 0.52);
+      const floatY = Math.sin(localT * 2.1) * 6;
+      const glowPulse = 0.85 + 0.15 * Math.sin(localT * 2.6);
+
+      return `
+        <div class="pill-badge" style="opacity:${pBadge}; transform:translateY(${lerp(22, 0, pBadge)}px)">
+          <span>✦</span> ${esc(scene.badge || 'MUHASABAH ISTRI')}
+        </div>
+
+        <div style="margin-bottom: 34px; opacity:${clamp01(pArt)}; transform:translateY(${lerp(28, 0, clamp01(pArt))}px) scale(${lerp(0.94, 1, clamp01(pArt))});">
+          <svg viewBox="0 0 620 340" width="600" height="330">
+            <defs>
+              <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F9ECE8"/>
+                <stop offset="100%" stop-color="#FDF8F5"/>
+              </linearGradient>
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#E8B8A8" stop-opacity="${(0.42 * glowPulse).toFixed(2)}"/>
+                <stop offset="100%" stop-color="#E8B8A8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Soft pointed arch frame -->
+            <path d="M 150 315 L 150 155 Q 150 48 310 26 Q 470 48 470 155 L 470 315 Z"
+              fill="url(#archGrad)" stroke="#DFC8BF" stroke-width="3.5"/>
+            <path d="M 168 302 L 168 160 Q 168 68 310 48 Q 452 68 452 160 L 452 302 Z"
+              fill="none" stroke="#C48489" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.65"/>
+
+            <!-- Soft glow behind crescent -->
+            <circle cx="310" cy="148" r="96" fill="url(#lanternGlow)"/>
+
+            <!-- Crescent moon & geometric star (zero living beings) -->
+            <g transform="translate(310, ${142 + floatY * 0.6})">
+              <path d="M 18 -46 A 50 50 0 1 0 18 46 A 38 38 0 1 1 18 -46 Z" fill="#C48489"/>
+              <path d="M 38 -22 Q 41 -4 58 0 Q 41 4 38 22 Q 35 4 18 0 Q 35 -4 38 -22 Z" fill="#6A7D67" opacity="0.9"/>
+            </g>
+
+            <!-- Botanical olive branches framing the arch base -->
+            <g transform="translate(0, ${floatY * 0.2})">
+              <path d="M 192 278 Q 248 256 300 282" fill="none" stroke="#6A7D67" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="222" cy="260" rx="14" ry="7" fill="#8EA28A" transform="rotate(-26 222 260)"/>
+              <ellipse cx="255" cy="256" rx="14" ry="7" fill="#6A7D67" transform="rotate(-12 255 256)"/>
+              <ellipse cx="276" cy="276" rx="13" ry="6.5" fill="#8EA28A" transform="rotate(24 276 276)"/>
+
+              <path d="M 428 278 Q 372 256 320 282" fill="none" stroke="#6A7D67" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="398" cy="260" rx="14" ry="7" fill="#8EA28A" transform="rotate(26 398 260)"/>
+              <ellipse cx="365" cy="256" rx="14" ry="7" fill="#6A7D67" transform="rotate(12 365 256)"/>
+              <ellipse cx="344" cy="276" rx="13" ry="6.5" fill="#8EA28A" transform="rotate(-24 344 276)"/>
+              <circle cx="310" cy="282" r="6" fill="#C48489"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="serif-title" style="font-size: 76px; max-width: 840px; opacity:${pTitle}; transform:translateY(${lerp(24, 0, pTitle)}px);">
+          ${esc(scene.headline)}
+        </div>
+        ${scene.emphasis ? `
+          <div class="serif-title" style="font-size: 68px; color:#8E5157; font-style:italic; margin-top:10px; max-width: 840px; opacity:${pTitle}; transform:translateY(${lerp(22, 0, pTitle)}px);">
+            ${esc(scene.emphasis)}
+          </div>
+        ` : ''}
+        ${scene.kicker ? `
+          <div class="subtitle-text" style="margin-top: 26px; max-width: 780px; opacity:${pSub}; transform:translateY(${lerp(18, 0, pSub)}px);">
+            ${esc(scene.kicker)}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderReflection(scene, localT) {
+      const pHeader = easeOutCubic(localT / 0.42);
+      const pCard = easeOutCubic((localT - 0.14) / 0.55);
+      const points = scene.points || [];
+
+      const pointsHtml = points.map((pt, idx) => {
+        const pRow = easeOutCubic((localT - (0.35 + idx * 0.45)) / 0.50);
+        const accent = idx % 2 === 0 ? '#C48489' : '#6A7D67';
+        return `
+          <div style="display:flex; align-items:flex-start; gap:22px; padding:24px 28px; border-radius:24px; background:#FDF8F5; border:1.5px solid #ECDED6; opacity:${pRow}; transform:translateY(${lerp(20, 0, pRow)}px);">
+            <div style="flex-shrink:0; width:38px; height:38px; border-radius:50%; background:${accent}; color:#FFFDFB; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:800; margin-top:4px;">
+              ${idx + 1}
+            </div>
+            <div style="font-size:32px; line-height:1.42; color:#362B28; font-weight:600; text-align:left;">
+              ${esc(pt)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="pill-badge sage" style="opacity:${pHeader}; transform:translateY(${lerp(18, 0, pHeader)}px)">
+          <span>✦</span> ${esc(scene.badge || 'RENUNGAN HATI')}
+        </div>
+
+        <div class="serif-title" style="font-size: 66px; margin-bottom: 30px; max-width: 840px; opacity:${pHeader}; transform:translateY(${lerp(22, 0, pHeader)}px);">
+          ${esc(scene.headline)}
+        </div>
+
+        <div class="editorial-card" style="padding: 42px 38px; opacity:${pCard}; transform:translateY(${lerp(28, 0, pCard)}px);">
+          ${scene.quote ? `
+            <div style="font-family:'EB Garamond','Liberation Serif',serif; font-size:44px; font-style:italic; line-height:1.34; color:#5C3D3E; text-align:center; padding-bottom:26px; margin-bottom:26px; border-bottom:1.5px solid #EFE3DC;">
+              “${esc(scene.quote)}”
+            </div>
+          ` : ''}
+
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            ${pointsHtml}
+          </div>
+
+          ${scene.source ? `
+            <div style="margin-top:26px; text-align:center; font-size:24px; font-weight:700; letter-spacing:0.06em; color:#6A7D67;">
+              — ${esc(scene.source)}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderDoaCard(scene, localT) {
+      const pHeader = easeOutCubic(localT / 0.42);
+      const pCard = easeOutBack((localT - 0.14) / 0.60);
+      const pBody = easeOutCubic((localT - 0.36) / 0.55);
+      const pNote = easeOutCubic((localT - 0.72) / 0.50);
+      const breath = 1 + Math.sin(localT * 2.2) * 0.012;
+
+      return `
+        <div class="pill-badge" style="opacity:${pHeader}; transform:translateY(${lerp(18, 0, pHeader)}px)">
+          <span>🤍</span> ${esc(scene.badge || 'DOA UNTUK KELUARGA')}
+        </div>
+
+        <div class="editorial-card" style="padding: 52px 46px; border: 2.5px solid #E3C7C5; background: linear-gradient(180deg, #FFFDFB 0%, #FBF2EE 100%); opacity:${clamp01(pCard)}; transform:scale(${(lerp(0.94, 1, clamp01(pCard)) * breath).toFixed(4)});">
+          <div style="display:flex; justify-content:center; margin-bottom:22px;">
+            <svg viewBox="0 0 220 36" width="220" height="36">
+              <line x1="8" y1="18" x2="86" y2="18" stroke="#D9B7B9" stroke-width="2"/>
+              <path d="M 110 4 Q 112 16 124 18 Q 112 20 110 32 Q 108 20 96 18 Q 108 16 110 4 Z" fill="#C48489"/>
+              <line x1="134" y1="18" x2="212" y2="18" stroke="#D9B7B9" stroke-width="2"/>
+            </svg>
+          </div>
+
+          ${scene.arabic ? `
+            <div class="arabic-accent" style="font-size: 52px; line-height: 1.5; margin-bottom: 24px; opacity:${pBody};">
+              ${esc(scene.arabic)}
+            </div>
+          ` : ''}
+
+          <div class="serif-title" style="font-size: 54px; line-height: 1.32; color:#362B28; opacity:${pBody}; transform:translateY(${lerp(18, 0, pBody)}px);">
+            “${esc(scene.doa_text || scene.headline)}”
+          </div>
+
+          ${scene.closing_note ? `
+            <div style="margin-top: 34px; padding: 20px 28px; border-radius: 999px; background: #ECF1EA; color: #4D624A; font-size: 27px; font-weight: 800; text-align: center; opacity:${pNote}; transform:translateY(${lerp(14, 0, pNote)}px);">
+              ${esc(scene.closing_note)}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderCtaClosing(scene, localT) {
+      const pArt = easeOutCubic(localT / 0.50);
+      const pTitle = easeOutCubic((localT - 0.16) / 0.50);
+      const pItems = easeOutCubic((localT - 0.36) / 0.52);
+      const pBtn = easeOutBack((localT - 0.62) / 0.55);
+      const pulse = 1 + Math.sin(localT * 3.8) * 0.014;
+      const isFunnel = scene.cta_variant === 'funnel';
+
+      const artSvg = isFunnel ? `
+        <!-- Minimalist library books & crescent arch (Perpustakaan Rumah Seorang Istri) -->
+        <svg viewBox="0 0 460 250" width="450" height="245">
+          <path d="M 90 236 L 90 120 A 140 140 0 0 1 370 120 L 370 236 Z" fill="#F6E9E8" stroke="#DFC5C3" stroke-width="3.5"/>
+          <rect x="132" y="182" width="196" height="28" rx="9" fill="#6A7D67"/>
+          <rect x="148" y="152" width="164" height="28" rx="9" fill="#C48489"/>
+          <rect x="164" y="122" width="132" height="28" rx="9" fill="#D5B895"/>
+          <line x1="158" y1="196" x2="296" y2="196" stroke="#FDF8F5" stroke-width="2.5" opacity="0.6"/>
+          <line x1="170" y1="166" x2="288" y2="166" stroke="#FDF8F5" stroke-width="2.5" opacity="0.6"/>
+          <path d="M 230 56 Q 233 74 252 78 Q 233 82 230 100 Q 227 82 208 78 Q 227 74 230 56 Z" fill="#8E5157"/>
+        </svg>
+      ` : `
+        <!-- Minimalist serene arch & twin leaves (Engagement / Aamiin CTA) -->
+        <svg viewBox="0 0 460 240" width="440" height="230">
+          <path d="M 95 224 L 95 115 A 135 135 0 0 1 365 115 L 365 224 Z" fill="#ECF1EA" stroke="#CEDAC9" stroke-width="3.5"/>
+          <circle cx="230" cy="116" r="46" fill="#FDF8F5" stroke="#C48489" stroke-width="3"/>
+          <path d="M 236 90 A 28 28 0 1 0 236 142 A 22 22 0 1 1 236 90 Z" fill="#C48489"/>
+          <path d="M 155 194 Q 192 172 226 196" fill="none" stroke="#6A7D67" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 305 194 Q 268 172 234 196" fill="none" stroke="#6A7D67" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="230" cy="196" r="5" fill="#C48489"/>
+        </svg>
+      `;
+
+      const pills = (scene.action_pills || (isFunnel
+        ? ['Doa Harian', 'Panduan Istri', 'Ilmu Rumah Tangga']
+        : ['Tulis Aamiin', 'Simpan', 'Bagikan'])).map((lbl) => `
+          <div style="flex:1; padding:20px 14px; border-radius:22px; background:#FFFDFB; border:2px solid #E9DBD2; text-align:center; font-size:24px; font-weight:800; color:#4D624A;">
+            ${esc(lbl)}
+          </div>
+        `).join('');
+
+      const btnBg = isFunnel ? '#8E5157' : '#6A7D67';
+
+      return `
+        <div class="pill-badge ${isFunnel ? '' : 'sage'}" style="opacity:${pArt}; transform:translateY(${lerp(18, 0, pArt)}px)">
+          <span>${isFunnel ? '📚' : '🤍'}</span> ${esc(scene.badge || (isFunnel ? 'PERPUSTAKAAN RUMAH SEORANG ISTRI' : 'MARI SALING MENDOAKAN'))}
+        </div>
+
+        <div style="margin-bottom:24px; opacity:${pArt}; transform:scale(${lerp(0.93, 1, pArt)});">
+          ${artSvg}
+        </div>
+
+        <div class="serif-title" style="font-size: 66px; margin-bottom: 28px; max-width: 830px; opacity:${pTitle}; transform:translateY(${lerp(20, 0, pTitle)}px);">
+          ${esc(scene.headline)}
+        </div>
+
+        <div style="width:100%; display:flex; gap:16px; margin-bottom:30px; opacity:${pItems}; transform:translateY(${lerp(18, 0, pItems)}px);">
+          ${pills}
+        </div>
+
+        <div style="padding:26px 44px; border-radius:999px; background:${btnBg}; color:#FFFDFB; font-size:30px; font-weight:800; letter-spacing:0.02em; box-shadow:0 18px 40px rgba(54,43,40,0.20); text-align:center; opacity:${clamp01(pBtn)}; transform:scale(${(lerp(0.90, 1, clamp01(pBtn)) * pulse).toFixed(4)});">
+          ${esc(scene.cta_text || 'Follow @rumahseorangistri')} →
+        </div>
+
+        ${scene.cta_sub ? `
+          <div style="margin-top: 20px; font-size: 25px; font-weight: 700; color: #766660; opacity:${pBtn};">
+            ${esc(scene.cta_sub)}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    window.renderFrame = function (timeSec) {
+      if (!TIMELINE) return;
+
+      const scenes = TIMELINE.scenes;
+      let activeScene = scenes[scenes.length - 1];
+      for (const s of scenes) {
+        if (timeSec >= s.start_sec && timeSec < s.end_sec) {
+          activeScene = s;
+          break;
+        }
+      }
+      if (timeSec < scenes[0].start_sec) activeScene = scenes[0];
+
+      const localT = Math.max(0, timeSec - activeScene.start_sec);
+
+      scenes.forEach((s, idx) => {
+        const el = document.getElementById(`seg-fill-${idx}`);
+        if (!el) return;
+        let pct = 0;
+        if (timeSec >= s.end_sec) pct = 100;
+        else if (timeSec > s.start_sec) pct = ((timeSec - s.start_sec) / s.duration_sec) * 100;
+        el.style.width = `${Math.max(0, Math.min(100, pct)).toFixed(2)}%`;
+      });
+
+      document.getElementById('scene-counter').textContent =
+        `${String(activeScene.index + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
+
+      let sceneOpacity = 1;
+      if (activeScene.index < scenes.length - 1 && (activeScene.end_sec - timeSec) < 0.20) {
+        sceneOpacity = clamp01((activeScene.end_sec - timeSec) / 0.20);
+      }
+
+      const mount = document.getElementById('scene-mount');
+      mount.style.opacity = sceneOpacity.toFixed(3);
+
+      if (activeScene.type === 'quote_hook') {
+        mount.innerHTML = renderQuoteHook(activeScene, localT);
+      } else if (activeScene.type === 'reflection') {
+        mount.innerHTML = renderReflection(activeScene, localT);
+      } else if (activeScene.type === 'doa_card') {
+        mount.innerHTML = renderDoaCard(activeScene, localT);
+      } else {
+        mount.innerHTML = renderCtaClosing(activeScene, localT);
+      }
+
+      // Synced caption box
+      const capBox = document.getElementById('caption-box');
+      let activeCap = null;
+      for (const c of (activeScene.caption_timings || [])) {
+        if (timeSec >= c.start && timeSec <= c.end) {
+          activeCap = c;
+          break;
+        }
+      }
+      if (!activeCap && activeScene.caption_timings && activeScene.caption_timings.length) {
+        activeCap = timeSec < activeScene.caption_timings[0].start
+          ? activeScene.caption_timings[0]
+          : activeScene.caption_timings[activeScene.caption_timings.length - 1];
+      }
+
+      if (activeCap) {
+        capBox.style.display = 'block';
+        const words = activeCap.text.split(' ');
+        const prog = clamp01((timeSec - activeCap.start) / Math.max(0.15, activeCap.end - activeCap.start));
+        const activeIdx = Math.min(words.length - 1, Math.floor(prog * words.length));
+        capBox.innerHTML = words
+          .map((w, i) => (i <= activeIdx ? `<span class="cap-active">${esc(w)}</span>` : esc(w)))
+          .join(' ');
+      } else {
+        capBox.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>

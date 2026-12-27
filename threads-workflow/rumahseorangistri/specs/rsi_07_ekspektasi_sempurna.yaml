@@ -1,0 +1,101 @@
+project:
+  id: "rsi_07_ekspektasi_sempurna"
+  title: "Menikah Bukan Mencari Pasangan Sempurna"
+  brand_name: "Rumah Seorang Istri"
+  brand_handle: "@rumahseorangistri"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "-4%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.85
+  sfx:
+    enabled: true
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg: "#FDF8F5"
+  rose: "#C48489"
+  sage: "#6A7D67"
+  ink: "#362B28"
+
+scenes:
+  - id: "s01_hook"
+    type: "quote_hook"
+    badge: "MUHASABAH PERNIKAHAN"
+    headline: "Menikah Bukan Mencari yang Sempurna"
+    emphasis: "Tapi Belajar Bertumbuh Bersama"
+    kicker: "Karena kita pun membawa kekurangan masing-masing"
+    narration: "Sering kali hati kecewa bukan karena pasangan tidak baik, melainkan karena kita lupa bahwa kita pun manusia yang penuh kekurangan."
+    captions:
+      - "Hati sering kecewa saat lupa,"
+      - "bahwa kita dan pasangan sama-sama belajar."
+    sfx_cue: "pop"
+
+  - id: "s02_reflection"
+    type: "reflection"
+    badge: "CARA MENJAGA RASA"
+    headline: "Saat Kekurangan Pasangan Mulai Terlihat"
+    points:
+      - "Ingat kembali sepuluh kebaikannya saat satu kekurangannya muncul."
+      - "Kurangi membandingkan rumah kita dengan potongan layar orang lain."
+      - "Fokus memperbaiki bagian diri kita yang bisa kita kendalikan."
+    source: "Nasihat Rumah Tangga"
+    narration: "Ingat kembali kebaikannya saat kekurangannya terlihat. Berhenti membandingkan rumah kita dengan hidup orang lain, dan fokuslah memperbaiki diri."
+    captions:
+      - "Ingat kebaikannya, berhenti membandingkan,"
+      - "dan fokus memperbaiki bagian diri kita."
+    sfx_cue: "whoosh"
+
+  - id: "s03_doa"
+    type: "doa_card"
+    badge: "DOA SALING MELENGKAPI"
+    arabic: "آمين يَا مُقَلِّبَ الْقُلُوبِ"
+    doa_text: "Ya Allah, satukan hati kami di atas kesabaran, tutupilah aib kami, dan jadikan kami saling melengkapi dalam ketaatan."
+    closing_note: "Cinta tumbuh dari sabar dan saling memaafkan"
+    narration: "Ya Allah, satukan hati kami di atas kesabaran, tutupilah kekurangan kami, dan jadikan kami pasangan yang saling melengkapi dalam ketaatan."
+    captions:
+      - "Ya Allah, satukan hati kami di atas kesabaran,"
+      - "jadikan kami saling melengkapi dalam ketaatan."
+    sfx_cue: "whoosh"
+
+  - id: "s04_cta"
+    type: "cta_closing"
+    cta_variant: "engagement"
+    badge: "MARI SALING MENDOAKAN"
+    headline: "Semoga Allah Menjaga Cinta di Rumah Kita"
+    action_pills:
+      - "Tulis Aamiin"
+      - "Simpan"
+      - "Bagikan"
+    cta_text: "Follow @rumahseorangistri"
+    cta_sub: "Belajar menjadi istri shalihah setiap hari"
+    narration: "Jika pengingat ini menenangkan hatimu, tulis Aamiin di kolom komentar dan simpan agar mudah dibaca kembali."
+    captions:
+      - "Tulis Aamiin di kolom komentar,"
+      - "simpan agar mudah dibaca kembali."
+    sfx_cue: "whoosh"
+
+instagram_post:
+  caption_rules:
+    expected_handle: "@rumahseorangistri"
+    max_hashtags: 3
+    forbid_generic_bismillah_opener: true
+  caption: |
+    🤍 Pernikahan bukan tentang menemukan pasangan yang tanpa cela, melainkan tentang dua manusia yang mau terus belajar sabar, saling memahami, dan memperbaiki diri bersama.
+
+    Saat satu kekurangan pasangan membuat hati terasa sempit, tarik napas sejenak dan ingat kembali kebaikan-kebaikan yang selama ini ia lakukan untuk keluarga.
+
+    Semoga Allah menjaga rumah tangga kita dalam kesabaran dan kasih sayang hingga maut memisahkan. Aamiin.
+
+    💬 Tulis "Aamiin" di kolom komentar, simpan pengingat ini, dan follow @rumahseorangistri.
+
+    #pernikahan #rumahtangga #suamiistri

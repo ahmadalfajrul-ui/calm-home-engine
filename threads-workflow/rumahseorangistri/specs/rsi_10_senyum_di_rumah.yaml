@@ -1,0 +1,101 @@
+project:
+  id: "rsi_10_senyum_di_rumah"
+  title: "Suami Paling Berhak Melihat Senyum Terbaikmu"
+  brand_name: "Rumah Seorang Istri"
+  brand_handle: "@rumahseorangistri"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "-4%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.85
+  sfx:
+    enabled: true
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg: "#FDF8F5"
+  rose: "#C48489"
+  sage: "#6A7D67"
+  ink: "#362B28"
+
+scenes:
+  - id: "s01_hook"
+    type: "quote_hook"
+    badge: "PENGINGAT HALUS ISTRI"
+    headline: "Suami Paling Berhak Melihat"
+    emphasis: "Senyum & Kelembutan Terbaikmu"
+    kicker: "Jangan sisakan wajah lelah hanya untuk pasangan sendiri"
+    narration: "Kadang kita mudah tersenyum ramah kepada orang di luar rumah, namun saat pulang, wajah paling lelah justru kita perlihatkan kepada suami."
+    captions:
+      - "Kita mudah tersenyum ramah di luar rumah,"
+      - "tapi kadang lupa memberi senyum terbaik pada suami."
+    sfx_cue: "pop"
+
+  - id: "s02_reflection"
+    type: "reflection"
+    badge: "IBADAH YANG SERING TERLUPA"
+    headline: "Menyenangkan Pasangan di Dalam Rumah"
+    points:
+      - "Sambut kepulangan suami dengan senyum tulus dan sapaan hangat."
+      - "Rawat diri dan berhias dengan niat ibadah di hadapan pasangan."
+      - "Jadikan rumah tempat paling nyaman tempat ia ingin segera pulang."
+    source: "Adab Istri Shalihah"
+    narration: "Sambut kepulangannya dengan senyum tulus, rawat diri di rumah dengan niat ibadah, agar rumah menjadi tempat yang paling ia rindukan."
+    captions:
+      - "Sambut dengan senyum tulus dan rawat diri di rumah,"
+      - "jadikan rumah tempat yang paling ia rindukan."
+    sfx_cue: "whoosh"
+
+  - id: "s03_doa"
+    type: "doa_card"
+    badge: "DOA PENYEJUK MATA"
+    arabic: "آمين يَا رَبَّ الْعَالَمِينَ"
+    doa_text: "Ya Allah, jadikanlah aku istri yang menyejukkan pandangan suamiku dan menenangkan hatinya karena mengharap ridha-Mu."
+    closing_note: "Senyum tulus kepada pasangan adalah sedekah"
+    narration: "Ya Allah, jadikanlah aku istri yang menyejukkan pandangan suamiku dan menenangkan hatinya karena mengharap ridha-Mu semata. Aamiin."
+    captions:
+      - "Ya Allah, jadikan aku penyejuk mata suamiku"
+      - "dan penenang hatinya karena ridha-Mu."
+    sfx_cue: "whoosh"
+
+  - id: "s04_cta"
+    type: "cta_closing"
+    cta_variant: "engagement"
+    badge: "SALING MENDOAKAN"
+    headline: "Semoga Kita Menjadi Penyejuk Hati Pasangan"
+    action_pills:
+      - "Tulis Aamiin"
+      - "Simpan"
+      - "Bagikan"
+    cta_text: "Follow @rumahseorangistri"
+    cta_sub: "Belajar menjadi istri shalihah setiap hari"
+    narration: "Tulis Aamiin di kolom komentar, simpan pengingat lembut ini, dan follow Rumah Seorang Istri untuk belajar bersama setiap hari."
+    captions:
+      - "Tulis Aamiin di kolom komentar,"
+      - "simpan pengingat ini untuk sore nanti."
+    sfx_cue: "whoosh"
+
+instagram_post:
+  caption_rules:
+    expected_handle: "@rumahseorangistri"
+    max_hashtags: 3
+    forbid_generic_bismillah_opener: true
+  caption: |
+    🤍 Suami adalah orang yang paling berhak melihat senyum terbaik, akhlak terbaik, dan kelembutan terbaik dari istrinya.
+
+    Berhias dan merawat diri di rumah bukan untuk mengejar pujian manusia di luar sana, melainkan bentuk ibadah yang sederhana namun besar pahalanya saat diniatkan untuk menyenangkan pasangan karena Allah.
+
+    Semoga Allah menjadikan kita istri yang menyejukkan mata dan menenangkan hati suami. Aamiin.
+
+    💬 Tulis "Aamiin" di kolom komentar, simpan pengingat ini, dan follow @rumahseorangistri.
+
+    #istrishalihah #suamiistri #rumahtangga

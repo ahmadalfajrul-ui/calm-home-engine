@@ -1,0 +1,101 @@
+project:
+  id: "rsi_05_doa_rezeki_berkah"
+  title: "Doa Istri untuk Keberkahan Rezeki Suami"
+  brand_name: "Rumah Seorang Istri"
+  brand_handle: "@rumahseorangistri"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "-4%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.85
+  sfx:
+    enabled: true
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg: "#FDF8F5"
+  rose: "#C48489"
+  sage: "#6A7D67"
+  ink: "#362B28"
+
+scenes:
+  - id: "s01_hook"
+    type: "quote_hook"
+    badge: "DOA DI BALIK PINTU RUMAH"
+    headline: "Di Balik Lelahnya Suami Mencari Nafkah"
+    emphasis: "Ada Doa Istri yang Mengiringinya"
+    kicker: "Jangan pernah remehkan satu doa tulus di pagi hari"
+    narration: "Kita mungkin tidak selalu bisa meringankan beban kerja suami di luar rumah. Namun kita selalu bisa menghadiahkan doa terbaik yang mengiringi langkahnya."
+    captions:
+      - "Kita tak selalu bisa meringankan beban kerjanya,"
+      - "tapi doa istri selalu bisa mengiringi langkahnya."
+    sfx_cue: "pop"
+
+  - id: "s02_doa"
+    type: "doa_card"
+    badge: "DOA KELAPANGAN REZEKI"
+    arabic: "اللَّهُمَّ بَارِكْ لَهُ فِي رِزْقِهِ"
+    doa_text: "Ya Allah, mudahkanlah urusan suamiku, berkahilah setiap tetes keringatnya, dan cukupkan kami dengan rezeki halal-Mu."
+    closing_note: "Rezeki berkah membawa ketenangan hati"
+    narration: "Ya Allah, mudahkanlah urusan suamiku, berkahilah setiap tetes keringatnya, dan cukupkan keluarga kami dengan rezeki yang halal lagi menenangkan."
+    captions:
+      - "Ya Allah, berkahilah setiap tetes keringatnya,"
+      - "dan cukupkan kami dengan rezeki yang halal."
+    sfx_cue: "whoosh"
+
+  - id: "s03_reflection"
+    type: "reflection"
+    badge: "KUNCI KEBERKAHAN"
+    headline: "Hal Kecil yang Melapangkan Rumah"
+    points:
+      - "Sambut kepulangannya dengan wajah ramah dan syukur."
+      - "Biasakan mengucap terima kasih meski nafkah terasa sederhana."
+      - "Jauhkan keluhan berlebihan agar rezeki tetap terasa cukup."
+    source: "Pengingat Keluarga Sakinah"
+    narration: "Sambut kepulangannya dengan syukur, biasakan mengucap terima kasih meski terasa sederhana, agar Allah tambahkan keberkahan di dalam rumah."
+    captions:
+      - "Sambut kepulangannya dengan syukur dan terima kasih,"
+      - "agar Allah tambahkan keberkahan di rumah."
+    sfx_cue: "whoosh"
+
+  - id: "s04_cta"
+    type: "cta_closing"
+    cta_variant: "engagement"
+    badge: "AAMIIN-KAN BERSAMA"
+    headline: "Semoga Rezeki Suami Kita Dilapangkan"
+    action_pills:
+      - "Tulis Aamiin"
+      - "Simpan"
+      - "Kirim ke Suami"
+    cta_text: "Follow @rumahseorangistri"
+    cta_sub: "Doa • Rumah Tangga • Ilmu Setiap Hari"
+    narration: "Aamiin-kan doa ini di kolom komentar, lalu kirimkan video ini sebagai penyemangat untuk suamimu hari ini."
+    captions:
+      - "Tulis Aamiin di kolom komentar,"
+      - "kirimkan sebagai penyemangat untuk suamimu."
+    sfx_cue: "whoosh"
+
+instagram_post:
+  caption_rules:
+    expected_handle: "@rumahseorangistri"
+    max_hashtags: 3
+    forbid_generic_bismillah_opener: true
+  caption: |
+    ✨ Rezeki yang berkah sering kali berawal dari doa tulus seorang istri di balik pintu rumah.
+
+    Mungkin kita tidak selalu bisa ikut menanggung beratnya pekerjaan suami di luar sana. Namun kemudahan urusan, keselamatan di jalan, dan ketenangan hatinya sangat mungkin menjadi buah dari doa yang kita panjatkan dengan ikhlas setiap pagi.
+
+    Semoga Allah melapangkan rezeki suami kita, memberkahi setiap ikhtiarnya, dan mencukupkan rumah tangga kita dengan yang halal. Aamiin. 🤍
+
+    💬 Tulis "Aamiin" di kolom komentar, simpan doa ini, dan follow @rumahseorangistri.
+
+    #suamiistri #doaisuami #rumahtangga

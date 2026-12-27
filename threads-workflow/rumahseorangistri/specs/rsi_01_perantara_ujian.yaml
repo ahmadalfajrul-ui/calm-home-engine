@@ -1,0 +1,103 @@
+project:
+  id: "rsi_01_perantara_ujian"
+  title: "Pasangan Hanyalah Perantara Ujian"
+  brand_name: "Rumah Seorang Istri"
+  brand_handle: "@rumahseorangistri"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "-4%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.85
+  sfx:
+    enabled: true
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg: "#FDF8F5"
+  rose: "#C48489"
+  sage: "#6A7D67"
+  ink: "#362B28"
+
+scenes:
+  - id: "s01_hook"
+    type: "quote_hook"
+    badge: "MUHASABAH HATI"
+    headline: "Suamimu Bukan Sumber Ujianmu"
+    emphasis: "Ia Hanyalah Perantara"
+    kicker: "Saat hati terasa sempit di dalam rumah tangga"
+    narration: "Saat hati terasa sempit oleh sikap pasangan, ingatlah satu hal. Suamimu bukan sumber ujianmu, ia hanyalah perantara yang Allah takdirkan."
+    captions:
+      - "Saat hati sempit oleh sikap pasangan,"
+      - "ingatlah ia hanyalah perantara ujian."
+    sfx_cue: "pop"
+
+  - id: "s02_reflection"
+    type: "reflection"
+    badge: "TENANGKAN HATIMU"
+    headline: "Ketika Ujian Datang di Rumah"
+    quote: "Setiap luka yang diterima dengan sabar akan menjadi penggugur dosa."
+    points:
+      - "Jangan berhenti hanya pada menyalahkan manusia."
+      - "Bawa keluhanmu lebih dulu ke hadapan Allah."
+      - "Perbaiki respon kita sambil terus mendoakannya."
+    source: "Renungan Rumah Tangga"
+    narration: "Jangan hanya berhenti pada menyalahkan manusia. Bawa keluhanmu lebih dulu kepada Allah, lalu perbaiki respon kita sambil terus mendoakan kebaikannya."
+    captions:
+      - "Bawa keluhanmu lebih dulu kepada Allah,"
+      - "lalu perbaiki respon sambil mendoakannya."
+    sfx_cue: "whoosh"
+
+  - id: "s03_doa"
+    type: "doa_card"
+    badge: "DOA PENENANG HATI"
+    arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا قُرَّةَ أَعْيُنٍ"
+    doa_text: "Ya Allah, lembutkan hati kami, lapangkan dada kami, dan jadikan rumah tangga ini jalan menuju ridha-Mu."
+    closing_note: "Aamiin Ya Rabbal 'Alamiin"
+    narration: "Ya Allah, lembutkan hati kami, lapangkan dada kami, dan jadikan rumah tangga ini jalan menuju ridha-Mu. Aamiin."
+    captions:
+      - "Ya Allah, lembutkan dan lapangkan hati kami,"
+      - "jadikan rumah tangga ini jalan menuju ridha-Mu."
+    sfx_cue: "whoosh"
+
+  - id: "s04_cta"
+    type: "cta_closing"
+    cta_variant: "engagement"
+    badge: "SALING MENGUATKAN"
+    headline: "Semoga Allah Jaga Rumah Tangga Kita"
+    action_pills:
+      - "Tulis Aamiin"
+      - "Simpan"
+      - "Bagikan"
+    cta_text: "Follow @rumahseorangistri"
+    cta_sub: "Belajar menjadi istri shalihah setiap hari"
+    narration: "Jika doa ini juga menjadi doamu hari ini, tulis Aamiin di kolom komentar dan simpan pengingat ini."
+    captions:
+      - "Tulis Aamiin di kolom komentar,"
+      - "simpan dan bagikan pengingat ini."
+    sfx_cue: "whoosh"
+
+instagram_post:
+  caption_rules:
+    expected_handle: "@rumahseorangistri"
+    max_hashtags: 3
+    forbid_generic_bismillah_opener: true
+  caption: |
+    ✨ Suamimu hanyalah perantara ujian, bukan sumber ujianmu.
+
+    Saat hati sedang lelah dan terasa sempit, wajar jika kita ingin dimengerti. Namun jangan berhenti hanya pada menyalahkan manusia. Setiap ujian di dalam rumah datang dengan izin Allah — membawa hikmah, menggugurkan dosa, dan melatih hati agar semakin bergantung hanya kepada-Nya.
+
+    Semoga Allah melembutkan hati kita, menguatkan kesabaran, dan menjadikan setiap ujian rumah tangga sebagai jalan menuju surga-Nya. Aamiin. 🤍
+
+    💬 Tulis "Aamiin" di kolom komentar jika doa ini juga menjadi doamu hari ini.
+    📌 Simpan pengingat ini saat hati sedang penat, dan follow @rumahseorangistri untuk belajar bersama setiap hari.
+
+    #pernikahan #rumahtangga #suamiistri

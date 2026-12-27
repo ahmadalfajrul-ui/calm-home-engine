@@ -1,0 +1,105 @@
+project:
+  id: "rsi_03_adab_lisan_istri"
+  title: "Adab Menjaga Kelembutan Lisan di Rumah"
+  brand_name: "Rumah Seorang Istri"
+  brand_handle: "@rumahseorangistri"
+  format:
+    width: 1080
+    height: 1920
+    fps: 30
+
+audio:
+  voice: "id-ID-GadisNeural"
+  rate: "-4%"
+  pitch: "+0Hz"
+  sample_rate: 48000
+  target_lufs: -16
+  scene_gap_sec: 0.35
+  tail_pad_sec: 0.85
+  sfx:
+    enabled: true
+    transition_whoosh: true
+    card_pop: true
+
+palette:
+  bg: "#FDF8F5"
+  rose: "#C48489"
+  sage: "#6A7D67"
+  ink: "#362B28"
+
+scenes:
+  - id: "s01_hook"
+    type: "quote_hook"
+    badge: "ILMU RUMAH TANGGA"
+    headline: "Bukan Hanya Niat Baik yang Dinilai"
+    emphasis: "Tapi Juga Lembutnya Lisan"
+    kicker: "Satu kalimat tenang bisa meredam badai di rumah"
+    narration: "Sering kali niat kita baik saat mengingatkan pasangan, namun nada bicara yang meninggi membuat nasihat justru melukai hati."
+    captions:
+      - "Sering kali niat kita baik,"
+      - "namun nada tinggi justru melukai hati."
+    sfx_cue: "pop"
+
+  - id: "s02_faidah"
+    type: "reflection"
+    badge: "FAIDAH ADAB"
+    headline: "Kunci Ketenangan Lisan Seorang Istri"
+    quote: "Perkataan yang lembut mampu meluluhkan hati yang keras, dan menjaga kehormatan rumah tangga."
+    points:
+      - "Berhenti sejenak dan beristighfar saat emosi naik."
+      - "Sampaikan kebutuhan dengan jujur tanpa merendahkan."
+      - "Pilih waktu tenang, bukan di tengah lelah dan marah."
+    source: "Adab Mu'asyarah Bil Ma'ruf"
+    narration: "Berhenti sejenak dan beristighfar saat emosi naik. Sampaikan kebutuhan dengan lembut tanpa merendahkan, dan pilih waktu yang tenang."
+    captions:
+      - "Berhenti sejenak dan beristighfar saat emosi naik,"
+      - "pilih waktu tenang dan kata yang lembut."
+    sfx_cue: "whoosh"
+
+  - id: "s03_doa"
+    type: "doa_card"
+    badge: "DOA KELEMBUTAN LISAN"
+    arabic: "اللَّهُمَّ أَحْسِنْ خُلُقِي"
+    doa_text: "Ya Allah, perindahlah akhlak dan lisanku di hadapan suamiku, serta jadikan kata-kataku sebab datangnya ketenangan."
+    closing_note: "Kelembutan adalah kekuatan, bukan kelemahan"
+    narration: "Ya Allah, perindahlah akhlak dan lisanku di hadapan suamiku, serta jadikan kata-kataku sebab hadirnya ketenangan di rumah."
+    captions:
+      - "Ya Allah, perindahlah akhlak dan lisanku,"
+      - "jadikan kata-kataku penenang di rumah."
+    sfx_cue: "whoosh"
+
+  - id: "s04_cta"
+    type: "cta_closing"
+    cta_variant: "funnel"
+    badge: "PERPUSTAKAAN RUMAH SEORANG ISTRI"
+    headline: "Kumpulan Doa & Panduan Istri Shalihah"
+    action_pills:
+      - "Doa Harian"
+      - "Adab Istri"
+      - "Ilmu Keluarga"
+    cta_text: "Buka Perpustakaan di Bio"
+    cta_sub: "Klik link di bio · @rumahseorangistri"
+    narration: "Simpan pengingat ini, dan pelajari kumpulan doa serta panduan lengkap rumah tangga di Perpustakaan Rumah Seorang Istri lewat link di bio."
+    captions:
+      - "Kumpulan doa & panduan istri shalihah"
+      - "ada di Perpustakaan Rumah Seorang Istri di bio."
+    sfx_cue: "whoosh"
+
+instagram_post:
+  caption_rules:
+    expected_handle: "@rumahseorangistri"
+    max_hashtags: 3
+    forbid_generic_bismillah_opener: true
+    required_substrings:
+      - "Perpustakaan Rumah Seorang Istri"
+      - "bio"
+  caption: |
+    🌷 Kelembutan lisan bukan tanda kelemahan, melainkan kemuliaan akhlak seorang istri di dalam rumah tangga.
+
+    Saat lelah menumpuk, kita mudah berbicara tergesa-gesa. Padahal memilih diam sejenak, beristighfar, lalu menyampaikan isi hati di waktu yang tenang jauh lebih mudah diterima hati pasangan.
+
+    📚 Ingin bacaan lebih lengkap tentang adab, doa harian, dan panduan membangun keluarga sakinah? Semuanya sudah kami kumpulkan di Perpustakaan Rumah Seorang Istri — klik link di bio ya 🤍
+
+    📌 Simpan pengingat ini untuk dibaca lagi saat emosi sedang diuji, dan follow @rumahseorangistri.
+
+    #nasihatpernikahan #istrishalihah #rumahtanggaislami
