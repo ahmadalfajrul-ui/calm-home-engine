@@ -11,7 +11,8 @@ spec.yaml
   ├── 02_render.py (test)    → Render cepat 480p @ 15fps → cek ritme & sync audio
   ├── 02_render.py (final)   → Render 1080×1920 @ 30fps H.264 yuv420p + AAC 48kHz → output/*_threads_1080p.mp4
   ├── 03_qa.py               → ffprobe Threads compliance check + 6-frame qa_contact_sheet.png
-  └── 04_publish_threads.py  → Upload ke Meta Threads via Graph API v1.0
+  ├── 04_publish_threads.py  → Upload ke Meta Threads via Graph API v1.0
+  └── 05_publish_youtube.py  → Upload MP4 lokal ke YouTube Shorts via Data API v3
 ```
 
 ## Cara Menjalankan
@@ -26,7 +27,7 @@ python3 02_render.py --timeline build/timeline.json --mode stills --out output
 # 3. Render test 480p (opsional, super cepat)
 python3 02_render.py --timeline build/timeline.json --mode test --out output
 
-# 4. Render final 1080p siap upload Threads
+# 4. Render final 1080p siap upload Threads & YouTube Shorts
 python3 02_render.py --timeline build/timeline.json --mode final --out output
 
 # 5. Jalankan QA otomatis & buat contact sheet
@@ -34,6 +35,9 @@ python3 03_qa.py --video output/reset_15_menit_threads_1080p.mp4 --out output/qa
 
 # 6. Uji payload Threads (dry-run) atau publish live
 python3 04_publish_threads.py --spec spec.yaml --video-url "https://<url-publik-mp4>" --dry-run
+
+# 7. Uji payload YouTube Shorts (dry-run) atau upload sebagai Private
+python3 05_publish_youtube.py --spec spec.yaml --video ../site/media/reset_15_menit_threads_1080p.mp4 --privacy private --dry-run
 ```
 
 ## Cara Mengembangkan untuk Monetisasi Jangka Panjang
