@@ -1,0 +1,117 @@
+name: Generate Video with Gemini Omni 1.2 Flash
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Path spec YAML di dalam gemini-video-pipeline/"
+        required: true
+        default: "jobs/mutah_fight.yaml"
+        type: string
+      mode:
+        description: "single = 15s (1 API call) | extended = 8s + 8s berantai"
+        required: true
+        default: "single"
+        type: choice
+        options:
+          - single
+          - extended
+      resolution:
+        description: "Resolusi output (720p disarankan untuk draft awal)"
+        required: true
+        default: "720p"
+        type: choice
+        options:
+          - 720p
+          - 1080p
+          - 4k
+      aspect_ratio:
+        description: "Rasio aspek video"
+        required: true
+        default: "16:9"
+        type: choice
+        options:
+          - "16:9"
+          - "9:16"
+      threads_letterbox:
+        description: "Sekalian ekspor versi 1080x1920 letterbox untuk Threads/Reels"
+        required: false
+        default: true
+        type: boolean
+      publish_to_pages:
+        description: "Salin MP4 ke site/media/ & push agar tayang di GitHub Pages"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check GEMINI_API_KEY secret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Secret GEMINI_API_KEY belum ditambahkan di Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "GEMINI_API_KEY detected."
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (google-genai, pyyaml, pillow, ffmpeg)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U google-genai pyyaml pillow
+
+      - name: Run Gemini Omni 1.2 Flash video pipeline
+        working-directory: gemini-video-pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          EXTRA_FLAGS=""
+          if [ "${{ inputs.threads_letterbox }}" = "true" ]; then
+            EXTRA_FLAGS="--threads-letterbox"
+          fi
+          python3 run_gemini_video.py \
+            --job "${{ inputs.job }}" \
+            --mode "${{ inputs.mode }}" \
+            --resolution "${{ inputs.resolution }}" \
+            --aspect-ratio "${{ inputs.aspect_ratio }}" \
+            --timeout 900 \
+            $EXTRA_FLAGS
+
+      - name: Upload generated MP4 and QA contact sheet as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-video-${{ inputs.mode }}-${{ inputs.resolution }}-${{ github.run_number }}
+          path: |
+            gemini-video-pipeline/output/**/*.mp4
+            gemini-video-pipeline/output/**/qa_contact_sheet.png
+            gemini-video-pipeline/output/**/qa_report.json
+            gemini-video-pipeline/build/last_interaction.json
+          retention-days: 14
+
+      - name: Optional — Publish MP4 to site/media/ for GitHub Pages
+        if: ${{ inputs.publish_to_pages == true }}
+        run: |
+          mkdir -p site/media
+          cp gemini-video-pipeline/output/*.mp4 site/media/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/media/*.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "media: add Gemini Omni generated video (run #${{ github.run_number }})"
+            git push origin HEAD:main
+          fi

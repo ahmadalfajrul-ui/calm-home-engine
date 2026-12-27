@@ -1,0 +1,79 @@
+# ==============================================================================
+# Gemini Omni 1.2 Flash — Full AI Video Generation Job Spec
+# Scene: First Day at Mu'tah — 2D Cel-Shaded Anime Sakuga Fight Sequence
+# ==============================================================================
+
+project:
+  id: "mutah_fight_anime"
+  title: "First Day at Mu'tah — 2D Anime Fight Sequence"
+  model: "gemini-omni-1.2-flash"
+  default_aspect_ratio: "16:9"
+  default_resolution: "720p"  # Gunakan 720p untuk draft cepat, naikkan ke 1080p/4k untuk final
+
+# Up to 6 reference images supported natively by gemini-omni-1.2-flash (including 15s clips)
+# Ordered deliberately so natural-language prompt bindings match exact upload order.
+reference_images:
+  - path: "refs/01_style_battlefield.jpg"
+    role: "First image: visual style, bold black ink linework, flat cel shading, late-afternoon ochre dust, dark smoke, and the two crossed dusty battlefield swords."
+  - path: "refs/02_warrior_hero.jpg"
+    role: "Second image: the sole hero warrior — very tall, broad-shouldered, large crimson turban and matching crimson face wrap with one glowing golden-white almond eye slit, knee-length mail over dark brown tunic, crimson sash, leather forearm guards, tall brown boots, heavy brown wool cloak, and one sheathed Yemeni sword diagonally on his back (never drawn). No shield, no belt sword."
+  - path: "refs/03_companions_army.jpg"
+    role: "Third image: the Companions army line holding formation far in the dusty haze behind the hero, every face fully wrapped with one horizontal glowing golden-white eye slit."
+  - path: "refs/04_roman_soldiers.jpg"
+    role: "Fourth image: the Byzantine Roman front-line soldiers in helmets, lamellar and mail armour, red and blue tunics, oval red wooden shields, spears, and spatha swords, with dignified realistic faces."
+
+# Mode 1: Single 15-second generation (1 API call)
+single_15s:
+  duration: 15
+  prompt: |
+    Use the four uploaded images strictly as visual style, environment, and character references rather than literal starting frames: match the cel-shaded 2D anime ink linework, hard-edged shadows, ochre dust, and late-afternoon smoke lighting of the first image; use the exact crimson-turbaned warrior from the second image as the sole protagonist; use the distant wrapped-face Companions army from the third image holding the back line; and use the Roman shield wall soldiers from the fourth image as his opponents.
+
+    Generate a 15-second peak-sakuga 2D cel-shaded Japanese anime fight sequence set on the first day at Mu'tah. True stepped 2D animation at 12fps animated on twos, held key poses and crisp snaps between them, graphic-novel ink finish, NOT 3D, no smooth CG interpolation, no AI gloss, no morphing.
+
+    ABSOLUTE FACE & CONSISTENCY RULES: The crimson-turbaned hero and every distant Companion have their faces 100% wrapped in cloth from forehead to below the chin, showing ONLY one horizontal almond-shaped slit of warm golden-white light across the eyes — never show eyes, eyebrows, nose, or mouth at any angle. Every Roman face is visible, realistic, and dignified. The hero fights from frame left toward frame right; the Yemeni sword on his back stays sheathed; he holds exactly two plain straight dusty battlefield swords until they shatter down to the handles in the climax. No dialogue, no narration, no voiceover, no music, no subtitles, no on-screen text.
+
+    COMBAT & PHYSICS: Grounded 7th-century swordsmanship with real mass and weight (planted foot, hips, shoulder, blade last; no flips or flying; restrained blood, no gore). Every sword swing leaves a bold calligraphic black-ink brush arc edged in crimson and gold that tears into dust within frames (motion trail only, no fire/magic/lightning). Use 3-frame hit-stops on heavy contact, spiky two-frame smears, and brief high-contrast graphic impact frames where specified.
+
+    [0-2s] Frontal low-angle 35mm medium shot. The crimson-turbaned warrior stands empty-handed facing the camera, two plain dusty swords crossed on the cracked earth at his feet, Companions hazy behind him, blurred Roman spear tips encroaching at frame edges. Without breaking gaze, he bends heavily, grips both hilts, and rises in one slow powerful motion as the blades drag through dirt and swing low at his sides. Hard cut at full height.
+    [2-4s] Extreme frontal 85mm close-up filling the frame with his crimson-wrapped face. A sharp inward breath tightens the cloth; deep creases gather above the glowing eye slit as his chin lowers. The slit narrows and flares fiercely from soft gold to blinding white-gold; he exhales hard through the cloth, blowing dust away. Smash cut on the flare.
+    [4-6s] Low 24mm shot behind his shoulder rocketing forward as he launches from frame left, earth cracking under his boot. Three Roman spears thrust together from frame right; his left blade sweeps and splinters the shafts while his right crashes down splitting the centre oval red shield rim to rim. Hard 3-frame hit-stop and crimson-and-black impact frames with white radial speed lines, then colour snaps back as a crossing double cut drops three Romans, opening the wall. Unbroken push through the gap.
+    [6-9s] Fast circling 24mm unbroken take inside the Roman ranks. A continuous flowing chain of grounded cuts: catches a spatha on his left blade and answers with his right (fourth falls); drops into a low spin drawing a full calligraphic ink ring (two more fall); a spear strikes his mail chest and snaps without moving him an inch — 3-frame hold on the spearman's widening eyes — rising cut (seventh falls); sparks fly off his shoulder mail from behind and he thrusts backward under his arm without looking (eighth falls). Whip pan right.
+    [9-11s] Fast 35mm side tracking shot as he sprints right along the broken line. Three charging Romans meet right sword, left sword, then both together in three lengthening calligraphic ink arcs joining across the frame; the third shield bursts into wood splinters as all three drop behind him (eleven down). Hard cut as he plants his boot and skids in the dust facing the last four.
+    [11-14s] Wide low 24mm profile shot, dead still on the wind-up. The final four Romans lock shields at frame right. Alone at frame left, he sinks into a deep coiled stance, both swords drawn far back over his left shoulder, cloak settling into stillness, eye slit flaring brightest. He vanishes in one spiky smear and tears straight through the shield wall in one massive double cut — the largest ink stroke of the clip. Long hit-stop with a three-beat burst of impact frames (black silhouettes on flat gold, white on black, black on crimson) as both steel blades bend, crack, and explode into dozens of spinning shards. Colour returns: he stands already past them with his back turned as all four shields split and the four Romans fall together (fifteen down).
+    [14-15s] Frontal low-angle 35mm slow push-in. He slides to a stop on one knee facing the camera, arms open, steel shards raining and ringing on dry earth. Only two broken handles with finger-length jagged blade stubs remain in his fists. Cloak settles, glowing eye slit burning steadily at the lens while soft foreground Roman shields shuffle one step back.
+
+    SOUND DESIGN: Strictly NO music and NO dialogue. Distant muffled battle roar beneath everything; steel scraping dirt, one tense deep breath through cloth in sudden quiet, boots tearing earth, cracking spear shafts, splitting shield wood, ringing steel, rattling mail, heavy bodies hitting earth, near-silence before the final coiled strike, then one colossal steel crack, shattering metal shards ringing on the ground, and slow heavy breathing.
+
+# Mode 2: Two-part extended generation (8s Turn 1 + 8s Turn 2 via previous_interaction_id = ~16s total)
+# Gives Gemini Omni 1.2 Flash more breathing room per stage for higher fight-choreography precision!
+two_part_extended:
+  part1_duration: 8
+  part1_prompt: |
+    Use the four uploaded images strictly as visual style, environment, and character references rather than literal starting frames: match the 2D cel-shaded anime ink linework, hard-edged shadows, ochre dust, and late-afternoon smoke of the first image; use the crimson-turbaned warrior from the second image as the sole protagonist (face 100% wrapped in crimson cloth with ONLY one glowing golden-white almond eye slit, back Yemeni sword always sheathed, no shield, no belt sword); use the distant wrapped-face Companions army from the third image; and use the Roman shield wall soldiers from the fourth image with dignified realistic faces.
+
+    Generate an 8-second peak-sakuga 2D cel-shaded Japanese anime fight sequence (Part 1 of 2, first day at Mu'tah). Stepped 2D animation at 12fps animated on twos, graphic-novel ink finish, NOT 3D, no smooth interpolation, no AI gloss. Bold calligraphic black-ink motion arcs edged in crimson and gold (drawn trail only, no fire or magic). Strictly NO music, NO dialogue, NO subtitles.
+
+    [0-2s] Frontal low-angle 35mm shot. The crimson-turbaned warrior stands empty-handed facing the camera, two plain dusty swords crossed at his feet, Companions hazy behind him, blurred Roman spear tips at the frame edges. Slowly and heavily, he bends, grips both hilts, and rises to full height as dust slides off the blades. Hard cut.
+    [2-4s] Extreme 85mm close-up of his crimson-wrapped face. A sharp breath pulls the cloth tight, deep creases gather above the glowing eye slit, the slit narrows and flares fierce white-gold, exhaling dust away. Smash cut on the flare.
+    [4-6s] Low 24mm camera behind his shoulder rocketing from frame left toward the locked Roman shield wall at frame right. Earth cracks under his boot; his left blade splinters three thrusting spears while his right splits the centre oval red shield rim to rim. 3-frame hit-stop and flat crimson/black impact frames with white radial speed lines; crossing double cut drops three Romans. Camera surges unbroken through the gap.
+    [6-8s] Fast circling 24mm unbroken take inside the Roman ranks: he parries a spatha and counters (fourth falls), drops into a low spin leaving a full calligraphic ink ring (two more fall), shrugs off a spear snapping cleanly against his mail chest (3-frame hold on the spearman's shocked eyes, rising cut drops the seventh), and thrusts backward under his arm off sparking shoulder mail (eighth falls). End on a fast whip pan to the right.
+
+    SOUND DESIGN: Strictly NO music, NO dialogue. Distant battle roar, steel scraping dirt, deep breath through cloth, tearing boots, splintering spears, splitting wood shield, clashing steel, rattling mail.
+
+  part2_duration: 8
+  part2_prompt: |
+    Extend this video seamlessly from the whip pan right, maintaining identical 12fps stepped 2D cel-shaded anime style, ochre late-afternoon dust, crimson-turbaned warrior (face fully wrapped with glowing golden-white almond eye slit, back sword sheathed), and Roman soldiers from the reference images. Strictly NO music, NO dialogue, NO subtitles.
+
+    [0-2s] Fast 35mm side tracking shot landing on the warrior sprinting right along the broken line. Three charging Romans meet right sword, left sword, then both together in three lengthening calligraphic black-crimson-gold ink arcs joining across the frame; the third shield bursts into splinters as all three drop behind him. Hard cut as he plants his boot and skids in dust facing the last four Romans.
+    [2-5s] Wide low 24mm profile shot, dead still on the wind-up. The final four Romans lock shields at frame right. Alone at frame left, he sinks into a deep coiled stance, both swords drawn far back over his left shoulder, cloak settling, eye slit flaring brightest. He vanishes in one spiky smear and passes straight through the wall in one colossal double cut — the largest ink stroke yet. Longest hit-stop with a three-beat burst of graphic impact frames (black silhouettes on flat gold, white on black, black on crimson) as both blades bend, crack, and shatter into dozens of spinning steel shards. Colour snaps back: he stands past them with his back turned as all four shields split and all four Romans fall together.
+    [5-8s] Frontal low-angle 35mm slow push-in. He slides to a stop on one knee facing the camera, arms open from the cut, steel shards raining and ringing on the dry ground. Only two broken handles with finger-length jagged blade stubs remain in his fists. Cloak settles, glowing slit burning steadily at the lens while blurred Roman shields in the foreground shuffle one step back. Hold in sudden quiet to the end.
+
+    SOUND DESIGN: Strictly NO music, NO dialogue. Rapid slashes and shattering wood, dropping to near-silence during the coiled wind-up, then one monumental steel crack, shattering shards ringing on packed earth, and slow heavy breathing through cloth.
+
+threads_post:
+  caption: |
+    Hari pertama di Mu'tah — digerakkan penuh dengan AI 2D Anime Sakuga (12fps, tanpa musik, tanpa dialog).
+
+    Pedang boleh patah, tapi langkah tak pernah mundur.
+
+    #MuTah #AnimeSakuga #AIFilmmaking #NoMusic
