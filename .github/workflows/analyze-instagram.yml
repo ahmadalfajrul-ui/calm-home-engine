@@ -1,0 +1,88 @@
+name: Analyze Instagram Account (Graph API)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_username:
+        description: "Username Instagram target (kosong = akun sendiri; jika beda = pakai Business Discovery)"
+        required: false
+        default: ""
+        type: string
+      limit:
+        description: "Jumlah postingan terbaru yang dianalisis (default: 50)"
+        required: true
+        default: "50"
+        type: string
+      days:
+        description: "Rentang hari account insights (khusus akun sendiri)"
+        required: true
+        default: "30"
+        type: string
+      tz_offset:
+        description: "Offset zona waktu UTC dalam jam (7 = WIB)"
+        required: true
+        default: "7"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Instagram API secrets
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          if [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo "::error::Secret INSTAGRAM_ACCESS_TOKEN belum diset."
+            exit 1
+          fi
+          if [ -z "$INSTAGRAM_USER_ID" ]; then
+            echo "::error::Secret INSTAGRAM_USER_ID belum diset."
+            exit 1
+          fi
+          echo "Instagram API secrets detected."
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Instagram Account Analyzer
+        working-directory: threads-workflow
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          python3 -u 07_analyze_instagram.py \
+            --target-username "${{ inputs.target_username }}" \
+            --limit "${{ inputs.limit }}" \
+            --days "${{ inputs.days }}" \
+            --tz-offset "${{ inputs.tz_offset }}" \
+            --out output/ig_analytics
+
+      - name: Publish Markdown report to Job Summary
+        if: always()
+        run: |
+          if [ -f threads-workflow/output/ig_analytics/instagram_report.md ]; then
+            cat threads-workflow/output/ig_analytics/instagram_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Instagram Analytics Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-analytics-${{ github.run_number }}
+          path: |
+            threads-workflow/output/ig_analytics/instagram_report.md
+            threads-workflow/output/ig_analytics/instagram_analytics.json
+            threads-workflow/output/ig_analytics/instagram_posts.csv
+          if-no-files-found: warn
+          retention-days: 30
