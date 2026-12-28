@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   analyze:
@@ -77,6 +78,54 @@ jobs:
           if [ -f threads-workflow/output/ig_analytics/instagram_report.md ]; then
             cat threads-workflow/output/ig_analytics/instagram_report.md >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Notify owner via GitHub Issue (triggers email) on scheduled weekly review
+        if: github.event_name == 'schedule' && success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REPORT="threads-workflow/output/ig_analytics/instagram_report.md"
+          JSON="threads-workflow/output/ig_analytics/instagram_analytics.json"
+          if [ ! -f "$REPORT" ] || [ ! -f "$JSON" ]; then
+            exit 0
+          fi
+          DATE_STR=$(date -u +"%Y-%m-%d")
+          FLAGS=$(python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("threads-workflow/output/ig_analytics/instagram_analytics.json").read_text(encoding="utf-8"))
+          acc = (data.get("analysis", {}).get("account_insights") or {}).get("metrics") or {}
+          clicks = acc.get("website_clicks", 0)
+          if isinstance(clicks, dict):
+              clicks = clicks.get("total", 0)
+          queue = json.loads(Path("threads-workflow/rumahseorangistri/queue.json").read_text(encoding="utf-8"))
+          pending = sum(1 for e in queue.get("episodes", []) if e.get("status") == "pending")
+          alerts = []
+          if pending <= 3:
+              alerts.append(f"- **Approval Dibutuhkan**: Sisa antrean tinggal **{pending} episode** — siapkan batch 12 episode berikutnya.")
+          if int(clicks or 0) == 0:
+              alerts.append("- **Cek Revisi CTA Funnel**: `website_clicks` 30 hari masih `0` — evaluasi teks CTA Perpustakaan di bio.")
+          if not alerts:
+              alerts.append("- Tidak ada isu kritis minggu ini. Sistem berjalan normal.")
+          print("\n".join(alerts))
+          PY
+          )
+          BODY_FILE="/tmp/weekly_ig_issue.md"
+          {
+            echo "Halo @ahmadalfajrul-ui, berikut evaluasi mingguan otomatis \`@rumahseorangistri\` (${DATE_STR}):"
+            echo ""
+            echo "## Poin Approval / Revisi"
+            echo "$FLAGS"
+            echo ""
+            echo "---"
+            echo ""
+            cat "$REPORT"
+          } > "$BODY_FILE"
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --assignee "ahmadalfajrul-ui" \
+            --title "[@rumahseorangistri] Evaluasi & Cek Revisi Mingguan (${DATE_STR})" \
+            --body-file "$BODY_FILE"
 
       - name: Upload Instagram Analytics Artifact
         if: always()

@@ -23,6 +23,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: "publish-rumahseorangistri-ig"
@@ -214,3 +215,20 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Notify owner via GitHub Issue (triggers email) if queue <= 3 episodes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PENDING=$(python3 -c 'import json; q=json.load(open("threads-workflow/rumahseorangistri/queue.json")); print(sum(1 for e in q["episodes"] if e.get("status")=="pending"))')
+          echo "Remaining pending episodes: $PENDING"
+          if [ "$PENDING" -le 3 ]; then
+            EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open --search "Approval Batch Berikutnya in:title" --json number --jq 'length')
+            if [ "$EXISTING" -eq 0 ]; then
+              gh issue create \
+                --repo "${{ github.repository }}" \
+                --assignee "ahmadalfajrul-ui" \
+                --title "[@rumahseorangistri] Approval Batch Berikutnya (Sisa ${PENDING} Episode)" \
+                --body "Halo @ahmadalfajrul-ui, antrean Reels \`@rumahseorangistri\` di \`threads-workflow/rumahseorangistri/queue.json\` tinggal **${PENDING} episode** lagi. Silakan approve atau revisi topik untuk batch 12 episode berikutnya agar jadwal 4x/minggu tidak terputus."
+            fi
+          fi
