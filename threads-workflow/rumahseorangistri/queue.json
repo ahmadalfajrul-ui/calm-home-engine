@@ -24,10 +24,11 @@
       "spec": "specs/rsi_02_doa_pandangan_suami.yaml",
       "pillar": "doa_spesifik",
       "cta_type": "engagement",
-      "status": "pending",
-      "published_at": null,
-      "ig_media_id": null,
-      "permalink": null
+      "status": "published",
+      "published_at": "2026-12-28T19:06:24.980127+07:00",
+      "ig_media_id": "18127399925289662",
+      "permalink": "https://www.instagram.com/reel/DhfdmqVxCAq/",
+      "video_url": "https://ahmadalfajrul-ui.github.io/calm-home-engine/media/rsi/rsi_02_doa_pandangan_suami.mp4"
     },
     {
       "id": "rsi_03_adab_lisan_istri",
