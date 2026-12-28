@@ -8,82 +8,43 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Sibuk Mengurus"
+      color: "black"
+    - text: "Rumah?"
+      color: "rose"
+    - text: "Ubah Jadi"
+      color: "black"
+    - text: "Ladang Pahala"
+      color: "rose"
+    - text: "Dengan Cara Ini"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "FAIDAH KAJIAN"
-    headline: "Sibuk Mengurus Rumah Setiap Hari"
-    emphasis: "Jangan Biarkan Lisan Kosong dari Dzikir"
-    kicker: "Pahala ganda di tengah rutinitas dapur dan keluarga"
-    narration: "Di tengah sibuknya memasak, mencuci, dan merapikan rumah setiap hari, jangan biarkan lisan kita ikut lelah dari mengingat Allah."
-    captions:
-      - "Di tengah sibuknya mengurus rumah setiap hari,"
-      - "jangan biarkan lisan kosong dari dzikir."
-    sfx_cue: "pop"
-
-  - id: "s02_faidah"
-    type: "reflection"
-    badge: "PAHALA GANDA SEORANG ISTRI"
-    headline: "Dzikir Ringan di Sela Pekerjaan Rumah"
-    quote: "Ringan di lisan, namun sangat berat dalam timbangan kebaikan di sisi Allah."
-    points:
-      - "Basahi lisan dengan Subhanallah, Alhamdulillah, dan istighfar saat memasak."
-      - "Dengarkan murottal atau kajian pendek saat melipat pakaian."
-      - "Niatkan setiap langkah melayani keluarga sebagai ibadah kepada Allah."
-    source: "Faidah Kajian Ilmu Rumah Tangga"
-    narration: "Basahi lisan dengan tasbih dan istighfar saat memasak, dengarkan murottal saat melipat pakaian, agar pekerjaan rumah bernilai pahala berlipat."
-    captions:
-      - "Tasbih dan istighfar saat memasak,"
-      - "membuat pekerjaan rumah bernilai pahala berlipat."
-    sfx_cue: "whoosh"
-
-  - id: "s03_doa"
-    type: "doa_card"
-    badge: "DOA KEBERKAHAN WAKTU"
-    arabic: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ"
-    doa_text: "Ya Allah, tolonglah aku untuk senantiasa mengingat-Mu, bersyukur kepada-Mu, dan memperbaiki ibadahku di tengah kesibukan rumah."
-    closing_note: "Hati tenang saat lisan akrab dengan dzikir"
-    narration: "Ya Allah, tolonglah aku untuk selalu mengingat-Mu, bersyukur kepada-Mu, dan memperbaiki ibadahku di tengah kesibukan rumah tangga. Aamiin."
-    captions:
-      - "Ya Allah, tolong aku untuk selalu mengingat-Mu"
-      - "dan bersyukur di tengah kesibukan rumah."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "funnel"
-    badge: "PERPUSTAKAAN RUMAH SEORANG ISTRI"
-    headline: "Panduan Dzikir, Doa & Ilmu Istri Shalihah"
-    action_pills:
-      - "Dzikir Harian"
-      - "Doa Istri"
-      - "Ilmu Keluarga"
-    cta_text: "Buka Perpustakaan di Bio"
-    cta_sub: "Klik link di bio · @rumahseorangistri"
-    narration: "Simpan pengingat ini untuk diamalkan hari ini, dan temukan panduan dzikir serta bacaan rumah tangga di Perpustakaan Rumah Seorang Istri lewat link di bio."
-    captions:
-      - "Panduan dzikir & doa istri shalihah"
-      - "tersedia di Perpustakaan Rumah Seorang Istri di bio."
-    sfx_cue: "whoosh"
+body:
+  layout: "essay_bullets"
+  title: "Sibuk di dapur,\n*jangan biarkan lisan*\n*kosong dari dzikir.*"
+  blocks:
+    - type: "p"
+      text: "Mengurus rumah, memasak, mencuci, dan melayani keluarga sering membuat kita merasa tak punya waktu panjang untuk beribadah. Padahal pahala besar justru terbuka di sela rutinitas itu."
+    - type: "divider"
+    - type: "p"
+      text: "Dua kalimat yang ringan di lisan,\nnamun sangat berat dalam timbangan kebaikan di sisi Allah."
+    - type: "divider"
+    - type: "bullets"
+      lead: "Amalan sederhana di tengah kesibukan:"
+      items:
+        - "basahi lisan dengan tasbih dan istighfar saat memasak,"
+        - "dengarkan murottal atau kajian pendek saat melipat baju,"
+        - "niatkan setiap lelah mengurus rumah sebagai ibadah."
+      after: "Lelahnya sama, tetapi keberkahan dan ketenangan hatinya jauh berbeda."
+  source: "Faidah Kajian Ilmu Rumah Tangga"
+  funnel_hint: "Panduan dzikir & doa istri shalihah ada di Perpustakaan (link di bio)"
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:

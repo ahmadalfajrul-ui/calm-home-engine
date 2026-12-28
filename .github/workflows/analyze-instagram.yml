@@ -59,7 +59,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Instagram Account Analyzer
+      - name: Run Instagram Account Analyzer & Next-Batch Research
         working-directory: threads-workflow
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -71,12 +71,20 @@ jobs:
             --days "${{ inputs.days || '30' }}" \
             --tz-offset "${{ inputs.tz_offset || '7' }}" \
             --out output/ig_analytics
+          python3 -u rumahseorangistri/08_research_next_batch.py \
+            --analytics output/ig_analytics/instagram_analytics.json \
+            --queue rumahseorangistri/queue.json \
+            --out output/ig_analytics/next_batch_research.md
 
       - name: Publish Markdown report to Job Summary
         if: always()
         run: |
           if [ -f threads-workflow/output/ig_analytics/instagram_report.md ]; then
             cat threads-workflow/output/ig_analytics/instagram_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f threads-workflow/output/ig_analytics/next_batch_research.md ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            cat threads-workflow/output/ig_analytics/next_batch_research.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Notify owner via GitHub Issue (triggers email) on scheduled weekly review
@@ -85,6 +93,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           REPORT="threads-workflow/output/ig_analytics/instagram_report.md"
+          RESEARCH="threads-workflow/output/ig_analytics/next_batch_research.md"
           JSON="threads-workflow/output/ig_analytics/instagram_analytics.json"
           if [ ! -f "$REPORT" ] || [ ! -f "$JSON" ]; then
             exit 0
@@ -119,12 +128,18 @@ jobs:
             echo ""
             echo "---"
             echo ""
+            if [ -f "$RESEARCH" ]; then
+              cat "$RESEARCH"
+              echo ""
+              echo "---"
+              echo ""
+            fi
             cat "$REPORT"
           } > "$BODY_FILE"
           gh issue create \
             --repo "${{ github.repository }}" \
             --assignee "ahmadalfajrul-ui" \
-            --title "[@rumahseorangistri] Evaluasi & Cek Revisi Mingguan (${DATE_STR})" \
+            --title "[@rumahseorangistri] Evaluasi & Riset Mingguan (${DATE_STR})" \
             --body-file "$BODY_FILE"
 
       - name: Upload Instagram Analytics Artifact
@@ -134,6 +149,7 @@ jobs:
           name: instagram-analytics-${{ github.run_number }}
           path: |
             threads-workflow/output/ig_analytics/instagram_report.md
+            threads-workflow/output/ig_analytics/next_batch_research.md
             threads-workflow/output/ig_analytics/instagram_analytics.json
             threads-workflow/output/ig_analytics/instagram_posts.csv
           if-no-files-found: warn

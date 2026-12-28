@@ -123,6 +123,7 @@ def publish_instagram(
     share_to_feed: bool,
     creds_path: Path,
     dry_run: bool,
+    cover_url: str | None = None,
     result_json: Path | None = None,
 ) -> dict | None:
     if not video_url and not image_url:
@@ -143,6 +144,8 @@ def publish_instagram(
             "caption": caption,
             "share_to_feed": "true" if share_to_feed else "false",
         }
+        if cover_url:
+            payload["cover_url"] = cover_url
     else:
         payload = {
             "image_url": image_url,
@@ -151,6 +154,8 @@ def publish_instagram(
 
     print(f"[instagram] Caption ({len(caption)}/2200 chars):\n---\n{caption}\n---")
     print(f"[instagram] Media URL: {video_url or image_url}")
+    if cover_url:
+        print(f"[instagram] Cover URL: {cover_url}")
 
     if dry_run:
         print("[instagram] DRY RUN OK (caption guardrails passed). Payload siap kirim:")
@@ -204,6 +209,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Publish Reels or Image to Instagram via Graph API")
     parser.add_argument("--spec", type=Path, default=Path("spec.yaml"))
     parser.add_argument("--video-url", default=None, help="Public HTTPS URL to 9:16 MP4 video (Reels)")
+    parser.add_argument("--cover-url", default=None, help="Optional public HTTPS URL to Reels cover JPEG (Sampul)")
     parser.add_argument("--image-url", default=None, help="Public HTTPS URL to JPEG/PNG image")
     parser.add_argument("--no-feed", action="store_true", help="Do not share Reel to main profile grid")
     parser.add_argument("--creds-file", type=Path, default=default_creds)
@@ -218,6 +224,7 @@ def main() -> None:
         share_to_feed=not args.no_feed,
         creds_path=args.creds_file,
         dry_run=args.dry_run,
+        cover_url=args.cover_url,
         result_json=args.result_json,
     )
 

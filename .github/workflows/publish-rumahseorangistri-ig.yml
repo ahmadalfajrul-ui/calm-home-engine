@@ -50,8 +50,8 @@ jobs:
       - name: Install FFmpeg, fonts, and Python dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-lato fonts-dejavu-core
-          pip install -q edge-tts playwright pyyaml pillow
+          sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-dancingscript fonts-rufscript fonts-dejavu-core
+          pip install -q playwright pyyaml pillow
           if [ ! -x /usr/bin/google-chrome ]; then
             playwright install chromium
           fi
@@ -80,7 +80,7 @@ jobs:
             echo "should_publish=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Render audio, stills, 1080p MP4, and run QA
+      - name: Render Sakura cover JPG, 6s 1080p MP4, and run QA
         if: steps.pick.outputs.episode_id != ''
         run: |
           python3 -u threads-workflow/rumahseorangistri/run_rsi_queue.py \
@@ -95,7 +95,7 @@ jobs:
             --publish \
             --dry-run
 
-      - name: Stage MP4 to site/media/rsi/ and push to main (live mode)
+      - name: Stage MP4 & Cover JPG to site/media/rsi/ and push to main (live mode)
         if: steps.pick.outputs.should_publish == 'true'
         run: |
           EP_ID="${{ steps.pick.outputs.episode_id }}"
@@ -104,20 +104,21 @@ jobs:
             --stage-pages
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "site/media/rsi/${EP_ID}.mp4"
+          git add "site/media/rsi/${EP_ID}.mp4" "site/media/rsi/${EP_ID}_cover.jpg"
           if ! git diff --cached --quiet; then
-            git commit -m "media(rsi): stage Reels MP4 for ${EP_ID} (run #${{ github.run_number }})"
+            git commit -m "media(rsi): stage Sakura Reels MP4 & cover for ${EP_ID} (run #${{ github.run_number }})"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
 
-      - name: Upload rendered stills, QA contact sheet, and MP4 artifact
+      - name: Upload rendered stills, cover JPG, QA contact sheet, and MP4 artifact
         if: steps.pick.outputs.episode_id != ''
         uses: actions/upload-artifact@v4
         with:
           name: rsi-${{ steps.pick.outputs.episode_id }}-run-${{ github.run_number }}
           path: |
             threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/stills/stills_preview_grid.png
+            threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/${{ steps.pick.outputs.episode_id }}_cover.jpg
             threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/qa/qa_contact_sheet.png
             threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/qa/qa_report.json
             threads-workflow/output/rsi/${{ steps.pick.outputs.episode_id }}/${{ steps.pick.outputs.episode_id }}.mp4

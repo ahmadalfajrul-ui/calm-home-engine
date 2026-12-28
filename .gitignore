@@ -8,6 +8,7 @@ output/
 !site/assets/previews/*.png
 !site/media/*.mp4
 !site/media/rsi/*.mp4
+!site/media/rsi/*.jpg
 !products/dist/*.pdf
 .env
 *.secret

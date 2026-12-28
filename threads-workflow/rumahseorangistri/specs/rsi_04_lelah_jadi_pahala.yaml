@@ -8,81 +8,36 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Untuk Istri"
+      color: "black"
+    - text: "Yang Lelahnya"
+      color: "rose"
+    - text: "Sering Tak"
+      color: "black"
+    - text: "Terlihat,"
+      color: "rose"
+    - text: "Bacalah Ini"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "PENGUAT HATI ISTRI"
-    headline: "Wahai Istri, Jangan Bersedih"
-    emphasis: "Tak Ada Lelahmu yang Sia-Sia"
-    kicker: "Meski tak selalu terlihat oleh mata manusia"
-    narration: "Wahai istri dan ibu, jangan bersedih saat lelahmu terasa tak terlihat manusia. Tidak ada satu pun pengorbanan yang luput dari catatan Allah."
-    captions:
-      - "Jangan bersedih saat lelahmu tak terlihat manusia,"
-      - "semuanya tercatat sempurna di sisi Allah."
-    sfx_cue: "pop"
-
-  - id: "s02_reflection"
-    type: "reflection"
-    badge: "PAHALA DI BALIK DINDING RUMAH"
-    headline: "Setiap Detail Bernilai Ibadah"
-    points:
-      - "Setiap masakan dan cucian yang diniatkan karena Allah."
-      - "Setiap malam kurang tidur saat menenangkan tangis anak."
-      - "Setiap sabar yang ditahan demi menjaga teduhnya rumah."
-    source: "Muhasabah Ibu & Istri"
-    narration: "Setiap masakan yang kau siapkan, setiap malam kurang tidur menjaga anak, hingga sabar yang kau tahan, semua bernilai ibadah jika diikhlaskan karena Allah."
-    captions:
-      - "Setiap masakan, jaga malam, dan sabar yang kau tahan,"
-      - "semua bernilai pahala saat diniatkan karena Allah."
-    sfx_cue: "whoosh"
-
-  - id: "s03_doa"
-    type: "doa_card"
-    badge: "DOA PENGUAT JIWA"
-    arabic: "آمين يَا رَبَّ الْعَالَمِينَ"
-    doa_text: "Ya Allah, jadikan setiap tetes lelah kami sebagai penghapus dosa, penambah pahala, dan sebab diangkatnya derajat di sisi-Mu."
-    closing_note: "Perbarui niat setiap pagi: Lillahi Ta'ala"
-    narration: "Ya Allah, jadikan setiap tetes lelah kami penghapus dosa, penambah pahala, dan sebab diangkatnya derajat di sisi-Mu. Aamiin."
-    captions:
-      - "Ya Allah, jadikan lelah kami penghapus dosa"
-      - "dan sebab diangkatnya derajat di sisi-Mu."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "engagement"
-    badge: "SALING MENGUATKAN"
-    headline: "Allah Tahu Betapa Besarnya Usahamu"
-    action_pills:
-      - "Tulis Aamiin"
-      - "Simpan"
-      - "Kirim ke Sahabat"
-    cta_text: "Follow @rumahseorangistri"
-    cta_sub: "Tempat kita saling menguatkan & mendoakan"
-    narration: "Tulis Aamiin di kolom komentar, lalu bagikan pengingat ini kepada sahabat atau saudari yang hari ini sedang lelah."
-    captions:
-      - "Tulis Aamiin di kolom komentar,"
-      - "bagikan ke saudari yang hari ini sedang lelah."
-    sfx_cue: "whoosh"
+body:
+  layout: "icons_4"
+  title: "Tak Ada Lelah Istri\nyang *Sia-Sia*,\nSemua Tercatat di Sisi\n*Allah Ta'ala.*"
+  items:
+    - icon: "home"
+      text: "Di balik dinding rumah yang sunyi, setiap pekerjaan yang berulang — memasak, merapikan, dan melayani keluarga — adalah ladang amal besar saat diniatkan karena Allah."
+    - icon: "moon"
+      text: "Setiap malam yang kurang tidur, setiap tangis anak yang kau tenangkan, hingga sabar yang kau tahan sendiri, tak ada satu pun yang luput dari pengetahuan-Nya."
+    - icon: "heart"
+      text: "Jangan berkecil hati bila manusia tidak selalu memuji atau menyadari usahamu. Balasan dari Allah jauh lebih luas dan kekal dibanding pengakuan siapa pun."
+    - icon: "spark"
+      text: "*Perbarui niat setiap pagi:* jadikan lelahmu sebagai penghapus dosa, penambah pahala, dan sebab diangkatnya derajatmu di hadapan Allah."
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:
@@ -96,6 +51,6 @@ instagram_post:
 
     Semoga Allah menguatkan bahu kita dan melimpahkan keberkahan di setiap sudut rumah. Aamiin. 🤍
 
-    💬 Tulis "Aamiin" di kolom komentar sebagai penguat hari ini, dan follow @rumahseorangistri.
+    💬 Tulis "Aamiin" di kolom komentar sebagai penguat hari ini, simpan pengingat ini, dan follow @rumahseorangistri.
 
     #rumahtangga #istrishalihah #keluargasakinah

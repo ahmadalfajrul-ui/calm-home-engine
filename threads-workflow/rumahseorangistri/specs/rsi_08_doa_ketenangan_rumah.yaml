@@ -8,81 +8,37 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Doa Agar"
+      color: "black"
+    - text: "Rumahmu"
+      color: "rose"
+    - text: "Selalu Terasa"
+      color: "black"
+    - text: "Teduh &"
+      color: "rose"
+    - text: "Penuh Sakinah"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "DOA KETEDUHAN RUMAH"
-    headline: "Rumah yang Nyaman Tidak Selalu Mewah"
-    emphasis: "Tapi Selalu Terasa Teduh"
-    kicker: "Saat pulang menjadi momen yang paling dirindukan"
-    narration: "Rumah yang paling dirindukan bukan yang paling mewah bangunannya, melainkan rumah yang di dalamnya penuh doa, keteduhan, dan kasih sayang."
-    captions:
-      - "Rumah yang paling dirindukan bukan yang mewah,"
-      - "tapi yang penuh doa dan keteduhan."
-    sfx_cue: "pop"
-
-  - id: "s02_doa"
-    type: "doa_card"
-    badge: "DOA SAKINAH MAWADDAH RAHMAH"
-    arabic: "اللَّهُمَّ بَارِكْ لَنَا فِي بَيْتِنَا"
-    doa_text: "Ya Allah, hadirkanlah sakinah di rumah kami, jauhkan dari perselisihan yang memutus kasih sayang, dan hidupkan rumah ini dengan dzikir kepada-Mu."
-    closing_note: "Hadirkan Al-Qur'an dan doa di sudut rumah"
-    narration: "Ya Allah, hadirkanlah sakinah di dalam rumah kami, jauhkan dari pertengkaran yang melukai, dan hidupkan rumah ini dengan dzikir kepada-Mu."
-    captions:
-      - "Ya Allah, hadirkan sakinah di rumah kami,"
-      - "dan hidupkan rumah ini dengan dzikir kepada-Mu."
-    sfx_cue: "whoosh"
-
-  - id: "s03_reflection"
-    type: "reflection"
-    badge: "KEBIASAAN PENEDUH RUMAH"
-    headline: "Tiga Amalan Penjaga Suasana Rumah"
-    points:
-      - "Ucapkan salam setiap kali masuk rumah meski sedang sendiri."
-      - "Hidupkan bacaan Al-Qur'an walau hanya beberapa ayat sehari."
-      - "Biasakan saling mendoakan sebelum memejamkan mata di malam hari."
-    source: "Amalan Rumah Tangga Islami"
-    narration: "Biasakan mengucap salam saat masuk rumah, hidupkan bacaan Al-Qur'an meski beberapa ayat, dan saling mendoakan sebelum tidur."
-    captions:
-      - "Ucapkan salam, baca Al-Qur'an setiap hari,"
-      - "dan saling mendoakan sebelum tidur."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "engagement"
-    badge: "AAMIIN-KAN BERSAMA"
-    headline: "Semoga Rumah Kita Menjadi Surga Kecil"
-    action_pills:
-      - "Tulis Aamiin"
-      - "Simpan Doa"
-      - "Bagikan"
-    cta_text: "Follow @rumahseorangistri"
-    cta_sub: "Doa • Rumah Tangga • Ilmu Setiap Hari"
-    narration: "Jika kamu juga merindukan rumah yang tenang dan penuh berkah, tulis Aamiin di kolom komentar dan simpan pengingat ini."
-    captions:
-      - "Tulis Aamiin di kolom komentar,"
-      - "simpan pengingat ini untuk diamalkan hari ini."
-    sfx_cue: "whoosh"
+body:
+  layout: "doa_clean"
+  title: "Yaa Allah,\n*Jadikan Rumah Kami*\n*Penuh Sakinah.*"
+  blocks:
+    - type: "p"
+      text: "Yaa Allah,\nHadirkanlah ketenangan di setiap sudut rumah kami. Jauhkanlah kami dari amarah yang berkepanjangan dan perselisihan yang memutus kasih sayang."
+    - type: "p"
+      text: "Hidupkanlah rumah kami dengan bacaan Al-Qur'an, dzikir, dan salam, sehingga siapa pun yang pulang ke dalamnya merasakan keteduhan hati."
+    - type: "p"
+      text: "Jadikanlah rumah tangga kami tempat tumbuhnya ketaatan dan jalan menuju surga-Mu."
+    - type: "p"
+      text: "Aamiin."
+  source: "Tulis Aamiin & simpan untuk dibaca sore nanti"
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:

@@ -8,81 +8,37 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Sebelum"
+      color: "black"
+    - text: "Suamimu"
+      color: "rose"
+    - text: "Berangkat"
+      color: "black"
+    - text: "Kerja,"
+      color: "rose"
+    - text: "Bacalah Doa Ini"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "DOA SEORANG ISTRI"
-    headline: "Kita Tidak Bisa Selalu Mengawasi Suami"
-    emphasis: "Tapi Doa Kita Bisa Menjaganya"
-    kicker: "Titipkan langkahnya kepada Allah setiap pagi"
-    narration: "Kita tidak bisa selalu menemani dan mengawasi langkah suami di luar rumah. Tapi doa yang tulus dari seorang istri mampu menjaganya atas izin Allah."
-    captions:
-      - "Kita tidak selalu bisa mengawasi suami,"
-      - "tapi doa tulus istri bisa menjaganya."
-    sfx_cue: "pop"
-
-  - id: "s02_doa_1"
-    type: "doa_card"
-    badge: "DOA PENJAGAAN"
-    arabic: "اللَّهُمَّ احْفَظْ زَوْجِي"
-    doa_text: "Ya Allah, jagalah pandangan suamiku, jagalah hatinya, lisannya, dan langkahnya dari segala yang Engkau haramkan."
-    closing_note: "Penjagaan terbaik datang dari Allah"
-    narration: "Ya Allah, jagalah pandangan suamiku, jagalah hatinya, lisannya, dan setiap langkahnya dari segala hal yang Engkau haramkan."
-    captions:
-      - "Ya Allah, jagalah pandangan, hati, dan lisan suamiku,"
-      - "dari segala hal yang Engkau haramkan."
-    sfx_cue: "whoosh"
-
-  - id: "s03_doa_2"
-    type: "reflection"
-    badge: "HADIAH TERBAIK ISTRI"
-    headline: "Tiga Hal yang Perlu Kita Titipkan"
-    points:
-      - "Ketenangan hati saat ia menghadapi lelahnya mencari nafkah."
-      - "Kesetiaan dan kehormatan diri di mana pun ia berada."
-      - "Keberkahan rezeki yang halal lagi menenangkan keluarga."
-    source: "Doa Harian Istri"
-    narration: "Titipkan ketenangan hatinya saat lelah mencari nafkah, kesetiaan di mana pun ia berada, serta keberkahan rezeki untuk keluarga."
-    captions:
-      - "Titipkan ketenangan hati, kesetiaan,"
-      - "dan keberkahan rezekinya kepada Allah."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "engagement"
-    badge: "AAMIIN-KAN BERSAMA"
-    headline: "Semoga Allah Menjaga Suami Kita Semua"
-    action_pills:
-      - "Tulis Aamiin"
-      - "Simpan Doa"
-      - "Kirim ke Suami"
-    cta_text: "Follow @rumahseorangistri"
-    cta_sub: "Doa • Rumah Tangga • Ilmu Setiap Hari"
-    narration: "Jika doa ini juga menjadi doamu untuk suamimu, tulis Aamiin di kolom komentar dan simpan agar mudah dibaca setiap pagi."
-    captions:
-      - "Tulis Aamiin di kolom komentar,"
-      - "simpan agar mudah dibaca setiap pagi."
-    sfx_cue: "whoosh"
+body:
+  layout: "doa_clean"
+  title: "Yaa Allah,\n*Jagalah Pandangan*\n*dan Hati Suamiku.*"
+  blocks:
+    - type: "p"
+      text: "Yaa Allah,\nJagalah suamiku dari pandangan yang haram, dari lisan yang melukai, dari langkah menuju maksiat, dan dari hati yang lalai mengingat-Mu."
+    - type: "p"
+      text: "Tundukkanlah pandangannya, tanamkanlah rasa takut hanya kepada-Mu di dalam hatinya, dan jagalah ia di mana pun ia berada saat mencari nafkah."
+    - type: "p"
+      text: "Cukupkanlah kami dengan rezeki yang halal dan jadikanlah cinta kami selalu terjaga dalam ketaatan hingga surga-Mu."
+    - type: "p"
+      text: "Aamiin."
+  source: "Doa Harian Istri · simpan untuk dibaca setiap pagi"
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:
@@ -92,9 +48,9 @@ instagram_post:
   caption: |
     🤍 Semoga Allah menjaga suami kita — menjaga pandangannya, hatinya, lisannya, dan setiap langkahnya dari segala yang diharamkan.
 
-    Kita tidak pernah sanggup mengawasi pasangan selama dua puluh empat jam, tetapi Allah Maha Menjaga tanpa pernah lengah. Jadikan doa sebagai hadiah paling tulus yang kita kirimkan setiap pagi sebelum ia melangkah keluar rumah.
+    Kita tidak pernah sanggup mengawasi pasangan dua puluh empat jam, tetapi Allah Maha Menjaga tanpa pernah lengah. Jadikan doa ini hadiah paling tulus yang kita kirimkan setiap pagi sebelum ia melangkah keluar rumah.
 
     💬 Jika doa ini juga menjadi doamu hari ini, tulis "Aamiin" di kolom komentar.
-    📌 Simpan doa ini, bagikan ke saudari sesama istri, dan follow @rumahseorangistri untuk pengingat harian.
+    📌 Simpan doa ini agar mudah dibaca ulang, bagikan ke saudari sesama istri, dan follow @rumahseorangistri.
 
     #suamiistri #rumahtangga #istrishalihah

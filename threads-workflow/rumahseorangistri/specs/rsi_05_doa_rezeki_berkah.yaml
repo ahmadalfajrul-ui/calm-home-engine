@@ -8,81 +8,37 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Doa Istri"
+      color: "black"
+    - text: "Di Balik Pintu"
+      color: "rose"
+    - text: "Agar Rezeki"
+      color: "black"
+    - text: "Suami"
+      color: "rose"
+    - text: "Makin Berkah"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "DOA DI BALIK PINTU RUMAH"
-    headline: "Di Balik Lelahnya Suami Mencari Nafkah"
-    emphasis: "Ada Doa Istri yang Mengiringinya"
-    kicker: "Jangan pernah remehkan satu doa tulus di pagi hari"
-    narration: "Kita mungkin tidak selalu bisa meringankan beban kerja suami di luar rumah. Namun kita selalu bisa menghadiahkan doa terbaik yang mengiringi langkahnya."
-    captions:
-      - "Kita tak selalu bisa meringankan beban kerjanya,"
-      - "tapi doa istri selalu bisa mengiringi langkahnya."
-    sfx_cue: "pop"
-
-  - id: "s02_doa"
-    type: "doa_card"
-    badge: "DOA KELAPANGAN REZEKI"
-    arabic: "اللَّهُمَّ بَارِكْ لَهُ فِي رِزْقِهِ"
-    doa_text: "Ya Allah, mudahkanlah urusan suamiku, berkahilah setiap tetes keringatnya, dan cukupkan kami dengan rezeki halal-Mu."
-    closing_note: "Rezeki berkah membawa ketenangan hati"
-    narration: "Ya Allah, mudahkanlah urusan suamiku, berkahilah setiap tetes keringatnya, dan cukupkan keluarga kami dengan rezeki yang halal lagi menenangkan."
-    captions:
-      - "Ya Allah, berkahilah setiap tetes keringatnya,"
-      - "dan cukupkan kami dengan rezeki yang halal."
-    sfx_cue: "whoosh"
-
-  - id: "s03_reflection"
-    type: "reflection"
-    badge: "KUNCI KEBERKAHAN"
-    headline: "Hal Kecil yang Melapangkan Rumah"
-    points:
-      - "Sambut kepulangannya dengan wajah ramah dan syukur."
-      - "Biasakan mengucap terima kasih meski nafkah terasa sederhana."
-      - "Jauhkan keluhan berlebihan agar rezeki tetap terasa cukup."
-    source: "Pengingat Keluarga Sakinah"
-    narration: "Sambut kepulangannya dengan syukur, biasakan mengucap terima kasih meski terasa sederhana, agar Allah tambahkan keberkahan di dalam rumah."
-    captions:
-      - "Sambut kepulangannya dengan syukur dan terima kasih,"
-      - "agar Allah tambahkan keberkahan di rumah."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "engagement"
-    badge: "AAMIIN-KAN BERSAMA"
-    headline: "Semoga Rezeki Suami Kita Dilapangkan"
-    action_pills:
-      - "Tulis Aamiin"
-      - "Simpan"
-      - "Kirim ke Suami"
-    cta_text: "Follow @rumahseorangistri"
-    cta_sub: "Doa • Rumah Tangga • Ilmu Setiap Hari"
-    narration: "Aamiin-kan doa ini di kolom komentar, lalu kirimkan video ini sebagai penyemangat untuk suamimu hari ini."
-    captions:
-      - "Tulis Aamiin di kolom komentar,"
-      - "kirimkan sebagai penyemangat untuk suamimu."
-    sfx_cue: "whoosh"
+body:
+  layout: "doa_clean"
+  title: "Yaa Allah,\n*Lapangkanlah*\n*Rezeki Suamiku.*"
+  blocks:
+    - type: "p"
+      text: "Yaa Allah,\nMudahkanlah setiap urusan suamiku hari ini, kuatkanlah tubuh dan hatinya dalam mencari nafkah, dan lindungilah setiap langkahnya di luar rumah."
+    - type: "p"
+      text: "Berkahilah setiap tetes keringatnya. Cukupkanlah rumah tangga kami dengan rezeki yang halal, thayyib, dan menenangkan hati."
+    - type: "p"
+      text: "Jauhkanlah kami dari harta yang syubhat dan jadikanlah rasa syukur selalu hidup di dalam rumah kami."
+    - type: "p"
+      text: "Aamiin."
+  source: "Simpan & kirimkan doa ini untuk menyemangati suamimu"
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:
@@ -98,4 +54,4 @@ instagram_post:
 
     💬 Tulis "Aamiin" di kolom komentar, simpan doa ini, dan follow @rumahseorangistri.
 
-    #suamiistri #doaisuami #rumahtangga
+    #suamiistri #doasuami #rumahtangga

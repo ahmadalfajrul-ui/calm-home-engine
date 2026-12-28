@@ -8,82 +8,45 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Pahami Ini"
+      color: "black"
+    - text: "Tentang"
+      color: "rose"
+    - text: "Ketaatan"
+      color: "black"
+    - text: "Istri"
+      color: "rose"
+    - text: "Dalam Islam"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "FIQIH RUMAH TANGGA"
-    headline: "Ketaatan Istri kepada Suami"
-    emphasis: "Wajib dalam Koridor Ma'ruf"
-    kicker: "Memahami batasan syariat dengan ilmu dan ketenangan"
-    narration: "Ketaatan seorang istri kepada suami dalam Islam adalah ibadah agung, selama berada dalam koridor kebaikan dan tidak melanggar syariat Allah."
-    captions:
-      - "Ketaatan istri kepada suami adalah ibadah agung,"
-      - "selama berada dalam koridor kebaikan."
-    sfx_cue: "pop"
-
-  - id: "s02_faidah"
-    type: "reflection"
-    badge: "KAIDAH SYARIAT"
-    headline: "Tiga Pilar Ketaatan yang Diridhai"
-    quote: "Tidak ada ketaatan kepada makhluk dalam perkara bermaksiat kepada Sang Pencipta."
-    points:
-      - "Taat dalam kebaikan demi mengharap ridha Allah semata."
-      - "Menolak dengan lembut dan beradab bila bertentangan dengan syariat."
-      - "Berdiskusi dengan hormat tanpa menghilangkan kepemimpinan suami."
-    source: "Faidah Fiqih Pernikahan"
-    narration: "Taatlah dalam kebaikan demi mengharap ridha Allah. Jika suatu perkara melanggar syariat, sampaikan penolakan dengan lembut, tegas, dan tetap beradab."
-    captions:
-      - "Taat dalam kebaikan demi ridha Allah,"
-      - "sampaikan keberatan dengan lembut dan beradab."
-    sfx_cue: "whoosh"
-
-  - id: "s03_doa"
-    type: "doa_card"
-    badge: "DOA KEMULIAAN ISTRI"
-    arabic: "اللَّهُمَّ فَقِّهْنَا فِي الدِّينِ"
-    doa_text: "Ya Allah, pahamkanlah kami dalam ilmu agama dan jadikan kami istri yang diridhai oleh-Mu di dunia hingga akhirat."
-    closing_note: "Ridha Allah lebih berharga dari pujian manusia"
-    narration: "Ya Allah, pahamkanlah kami dalam ilmu agama dan jadikan kami istri yang diridhai oleh-Mu di dunia hingga akhirat. Aamiin."
-    captions:
-      - "Ya Allah, pahamkan kami dalam ilmu agama,"
-      - "jadikan kami istri yang Engkau ridhai."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "funnel"
-    badge: "PERPUSTAKAAN RUMAH SEORANG ISTRI"
-    headline: "Pelajari Hak & Kewajiban Suami Istri"
-    action_pills:
-      - "Ilmu Syar'i"
-      - "Panduan Istri"
-      - "Doa Keluarga"
-    cta_text: "Buka Perpustakaan di Bio"
-    cta_sub: "Klik link di bio · @rumahseorangistri"
-    narration: "Simpan pengingat ini, dan akses panduan lengkap ilmu serta doa rumah tangga di Perpustakaan Rumah Seorang Istri melalui link di bio."
-    captions:
-      - "Panduan ilmu & doa rumah tangga lengkap"
-      - "tersedia di Perpustakaan Rumah Seorang Istri di bio."
-    sfx_cue: "whoosh"
+body:
+  layout: "essay_bullets"
+  title: "Taat kepada suami,\n*selama berada dalam*\n*koridor ma'ruf.*"
+  blocks:
+    - type: "p"
+      text: "Ketaatan istri kepada suami dalam Islam adalah ibadah besar yang membuka pintu-pintu surga — namun tetap memiliki batas yang jelas dan penuh kemuliaan."
+    - type: "divider"
+    - type: "p"
+      text: "Tidak ada ketaatan kepada makhluk dalam perkara bermaksiat kepada Allah."
+    - type: "divider"
+    - type: "bullets"
+      lead: "Tiga prinsip agar hati tetap lapang:"
+      items:
+        - "taat dalam kebaikan demi mengharap ridha Allah,"
+        - "sampaikan keberatan dengan lembut bila menyelisihi syariat,"
+        - "jaga kehormatan dan kepemimpinan suami saat berdiskusi."
+      after: "Saat ketaatan dibangun di atas ilmu, hati tidak mudah terbebani."
+    - type: "divider"
+    - type: "p"
+      text: "Karena ridha Allah jauh lebih berharga\ndaripada sekadar pengakuan manusia."
+  funnel_hint: "Panduan hak & kewajiban suami istri ada di Perpustakaan (link di bio)"
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:

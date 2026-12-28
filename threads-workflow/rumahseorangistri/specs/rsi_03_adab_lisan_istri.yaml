@@ -8,82 +8,45 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Sebelum"
+      color: "black"
+    - text: "Lisanmu"
+      color: "rose"
+    - text: "Meninggi"
+      color: "black"
+    - text: "Kepada Suami,"
+      color: "rose"
+    - text: "Ingatlah Ini Dulu"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "ILMU RUMAH TANGGA"
-    headline: "Bukan Hanya Niat Baik yang Dinilai"
-    emphasis: "Tapi Juga Lembutnya Lisan"
-    kicker: "Satu kalimat tenang bisa meredam badai di rumah"
-    narration: "Sering kali niat kita baik saat mengingatkan pasangan, namun nada bicara yang meninggi membuat nasihat justru melukai hati."
-    captions:
-      - "Sering kali niat kita baik,"
-      - "namun nada tinggi justru melukai hati."
-    sfx_cue: "pop"
-
-  - id: "s02_faidah"
-    type: "reflection"
-    badge: "FAIDAH ADAB"
-    headline: "Kunci Ketenangan Lisan Seorang Istri"
-    quote: "Perkataan yang lembut mampu meluluhkan hati yang keras, dan menjaga kehormatan rumah tangga."
-    points:
-      - "Berhenti sejenak dan beristighfar saat emosi naik."
-      - "Sampaikan kebutuhan dengan jujur tanpa merendahkan."
-      - "Pilih waktu tenang, bukan di tengah lelah dan marah."
-    source: "Adab Mu'asyarah Bil Ma'ruf"
-    narration: "Berhenti sejenak dan beristighfar saat emosi naik. Sampaikan kebutuhan dengan lembut tanpa merendahkan, dan pilih waktu yang tenang."
-    captions:
-      - "Berhenti sejenak dan beristighfar saat emosi naik,"
-      - "pilih waktu tenang dan kata yang lembut."
-    sfx_cue: "whoosh"
-
-  - id: "s03_doa"
-    type: "doa_card"
-    badge: "DOA KELEMBUTAN LISAN"
-    arabic: "اللَّهُمَّ أَحْسِنْ خُلُقِي"
-    doa_text: "Ya Allah, perindahlah akhlak dan lisanku di hadapan suamiku, serta jadikan kata-kataku sebab datangnya ketenangan."
-    closing_note: "Kelembutan adalah kekuatan, bukan kelemahan"
-    narration: "Ya Allah, perindahlah akhlak dan lisanku di hadapan suamiku, serta jadikan kata-kataku sebab hadirnya ketenangan di rumah."
-    captions:
-      - "Ya Allah, perindahlah akhlak dan lisanku,"
-      - "jadikan kata-kataku penenang di rumah."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "funnel"
-    badge: "PERPUSTAKAAN RUMAH SEORANG ISTRI"
-    headline: "Kumpulan Doa & Panduan Istri Shalihah"
-    action_pills:
-      - "Doa Harian"
-      - "Adab Istri"
-      - "Ilmu Keluarga"
-    cta_text: "Buka Perpustakaan di Bio"
-    cta_sub: "Klik link di bio · @rumahseorangistri"
-    narration: "Simpan pengingat ini, dan pelajari kumpulan doa serta panduan lengkap rumah tangga di Perpustakaan Rumah Seorang Istri lewat link di bio."
-    captions:
-      - "Kumpulan doa & panduan istri shalihah"
-      - "ada di Perpustakaan Rumah Seorang Istri di bio."
-    sfx_cue: "whoosh"
+body:
+  layout: "essay_bullets"
+  title: "Niatmu baik, tapi\n*jangan biarkan nada*\n*menghapus pahalanya.*"
+  blocks:
+    - type: "p"
+      text: "Sering kali kita ingin mengingatkan pasangan demi kebaikan rumah tangga. Namun saat emosi sedang penuh, nada tinggi justru membuat nasihat terasa seperti serangan."
+    - type: "divider"
+    - type: "p"
+      text: "Kelembutan lisan bukan berarti kalah.\nIa adalah tanda kuatnya kendali diri karena Allah."
+    - type: "divider"
+    - type: "bullets"
+      lead: "Saat hati mulai sesak:"
+      items:
+        - "diam sejenak dan beristighfar sebelum bicara,"
+        - "sampaikan kebutuhanmu tanpa merendahkan,"
+        - "pilih waktu tenang, bukan saat sama-sama lelah."
+      after: "Satu kalimat lembut bisa meredam badai di rumah."
+    - type: "divider"
+    - type: "p"
+      text: "Karena Allah menilai bukan hanya benar niatmu,\ntetapi juga indahnya adabmu saat menyampaikannya."
+  funnel_hint: "Kumpulan panduan adab & doa istri ada di Perpustakaan (link di bio)"
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:

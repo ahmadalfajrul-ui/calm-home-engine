@@ -8,81 +8,37 @@ project:
     height: 1920
     fps: 30
 
-audio:
-  voice: "id-ID-GadisNeural"
-  rate: "-4%"
-  pitch: "+0Hz"
-  sample_rate: 48000
-  target_lufs: -16
-  scene_gap_sec: 0.35
-  tail_pad_sec: 0.85
-  sfx:
-    enabled: true
-    transition_whoosh: true
-    card_pop: true
+reel:
+  duration_sec: 6.0
 
-palette:
-  bg: "#FDF8F5"
-  rose: "#C48489"
-  sage: "#6A7D67"
-  ink: "#362B28"
+cover:
+  signature: "Rumah Seorang Istri"
+  lines:
+    - text: "Suamiku,"
+      color: "black"
+    - text: "Semoga Kita"
+      color: "rose"
+    - text: "Bukan Hanya"
+      color: "black"
+    - text: "Sehidup,"
+      color: "rose"
+    - text: "Tapi Sesurga"
+      color: "black"
 
-scenes:
-  - id: "s01_hook"
-    type: "quote_hook"
-    badge: "DOA CINTA ABADI"
-    headline: "Suamiku Bukan Hanya Pasangan Hidup"
-    emphasis: "Tapi Sahabat Menuju Surga"
-    kicker: "Karena cinta sejati tidak berhenti di dunia saja"
-    narration: "Cinta yang paling indah bukan hanya tentang rasa di awal pernikahan, melainkan tentang dua hati yang saling menggandeng menuju surga Allah."
-    captions:
-      - "Cinta paling indah bukan hanya tentang rasa,"
-      - "tapi dua hati yang saling menggandeng ke surga."
-    sfx_cue: "pop"
-
-  - id: "s02_doa"
-    type: "doa_card"
-    badge: "DOA SEHIDUP SESURGA"
-    arabic: "اللَّهُمَّ اجْمَعْنَا فِي الْجَنَّةِ"
-    doa_text: "Ya Allah, jaga cinta kami di atas sunnah, kuatkan kami saling mengingatkan dalam ketaatan, dan kumpulkan kami kembali di surga-Mu."
-    closing_note: "Sehidup di dunia, sesurga di akhirat"
-    narration: "Ya Allah, jaga cinta kami di atas sunnah, kuatkan kami saling mengingatkan dalam kebaikan, dan kumpulkan kami kembali di surga-Mu kelak."
-    captions:
-      - "Ya Allah, jaga cinta kami di atas sunnah,"
-      - "dan kumpulkan kami kembali di surga-Mu."
-    sfx_cue: "whoosh"
-
-  - id: "s03_reflection"
-    type: "reflection"
-    badge: "TEMAN BERTUMBUH"
-    headline: "Tanda Pernikahan yang Menuju Surga"
-    points:
-      - "Saling mengingatkan shalat dan ibadah dengan cara yang lembut."
-      - "Saling memaafkan sebelum amarah bertahan hingga esok pagi."
-      - "Saling menyebut nama pasangan di sepertiga malam terakhir."
-    source: "Pengingat Suami Istri"
-    narration: "Saling mengingatkan dalam ibadah dengan lembut, cepat memaafkan sebelum tidur, dan menyebut nama pasangan dalam doa di malam hari."
-    captions:
-      - "Saling mengingatkan ibadah, cepat memaafkan,"
-      - "dan menyebut namanya di doa malam."
-    sfx_cue: "whoosh"
-
-  - id: "s04_cta"
-    type: "cta_closing"
-    cta_variant: "engagement"
-    badge: "AAMIIN-KAN BERSAMA"
-    headline: "Semoga Allah Kumpulkan Kita di Jannah-Nya"
-    action_pills:
-      - "Tulis Aamiin"
-      - "Simpan"
-      - "Kirim ke Suami"
-    cta_text: "Follow @rumahseorangistri"
-    cta_sub: "Doa • Rumah Tangga • Ilmu Setiap Hari"
-    narration: "Jika kamu juga berharap dipersatukan kembali bersama pasanganmu di surga, tulis Aamiin di kolom komentar dan kirimkan doa ini padanya."
-    captions:
-      - "Tulis Aamiin di kolom komentar,"
-      - "kirimkan doa ini kepada pasanganmu."
-    sfx_cue: "whoosh"
+body:
+  layout: "doa_clean"
+  title: "Yaa Allah,\n*Kumpulkan Kami*\n*Di Surga-Mu.*"
+  blocks:
+    - type: "p"
+      text: "Yaa Allah,\nEngkau yang mempersatukan kami dalam ikatan halal di dunia ini. Jadikanlah suami dan istri ini sahabat terbaik yang saling menggandeng dalam ketaatan kepada-Mu."
+    - type: "p"
+      text: "Lembutkanlah hati kami untuk cepat saling memaafkan, kuatkanlah kami untuk saling mengingatkan dalam shalat dan kebaikan, dan lindungilah cinta kami dari fitnah dunia."
+    - type: "p"
+      text: "Jangan pisahkan kami di akhirat kelak. Kumpulkanlah kami dan keturunan kami kembali di surga-Mu."
+    - type: "p"
+      text: "Aamiin."
+  source: "Kirimkan doa ini kepada suamimu hari ini 🤍"
+  footer: "Follow @rumahseorangistri"
 
 instagram_post:
   caption_rules:
