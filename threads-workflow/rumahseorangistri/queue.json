@@ -13,10 +13,11 @@
       "spec": "specs/rsi_01_perantara_ujian.yaml",
       "pillar": "reframing_ujian",
       "cta_type": "engagement",
-      "status": "pending",
-      "published_at": null,
-      "ig_media_id": null,
-      "permalink": null
+      "status": "published",
+      "published_at": "2026-12-28T15:16:46.662680+07:00",
+      "ig_media_id": "18244891675319873",
+      "permalink": "https://www.instagram.com/reel/DhfDU4ihIqz/",
+      "video_url": "https://ahmadalfajrul-ui.github.io/calm-home-engine/media/rsi/rsi_01_perantara_ujian.mp4"
     },
     {
       "id": "rsi_02_doa_pandangan_suami",
