@@ -1,6 +1,10 @@
-# Audio Bank — `@rumahseorangistri` (Halal Vocal-Only / Non-Music)
+# Audio Bank — `@rumahseorangistri` (Halal Real Nature / Vocal-Only)
 
-Taruh file audio vokal acapella / humming Islami bebas copyright (`.mp3`, `.wav`, atau `.m4a`, **tanpa alat musik**) di folder ini.
+Folder ini digunakan oleh `build_sakura_reel.py` untuk merotasi backsound 6,0 detik secara otomatis (fade-in `0.4s`, fade-out `0.65s`, master `-18 LUFS`, zero alat musik).
 
-- Jika folder ini berisi 1 atau lebih file audio, `build_sakura_reel.py` otomatis merotasi track per episode, memotong 6,0 detik dengan fade-in/out halus, dan me-master ke `-18 LUFS`.
-- Jika folder ini kosong, `build_sakura_reel.py` otomatis menghasilkan suara ambient alam lembut non-musik (`-28 LUFS`) agar penonton bisa membaca teks dengan tenang.
+## Track Aktif (Mixkit Sound Effects Free License — 100% Bebas Copyright & Non-Musik)
+1. `01_mixkit_light_rain_2393.mp3` — *Light rain loop* (Mixkit ID `2393`, `https://mixkit.co/free-sound-effects/rain/`)
+2. `02_mixkit_morning_birds_2472.mp3` — *Morning birds* (Mixkit ID `2472`, `https://mixkit.co/free-sound-effects/morning/`)
+3. `03_mixkit_forest_birds_1210.mp3` — *Forest birds ambience* (Mixkit ID `1210`, `https://mixkit.co/free-sound-effects/forest/`)
+
+Anda dapat menambahkan file vokal acapella / humming Islami bebas copyright (`.mp3`/`.wav`, tanpa alat musik) kapan saja ke folder ini agar otomatis ikut dirotasi.
