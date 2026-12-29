@@ -6,10 +6,6 @@ output/
 *.mp3
 *.wav
 !site/assets/previews/*.png
-!site/media/*.mp4
-!site/media/rsi/*.mp4
-!site/media/rsi/*.jpg
-!threads-workflow/rumahseorangistri/assets/audio/*.mp3
 !products/dist/*.pdf
 .env
 *.secret
